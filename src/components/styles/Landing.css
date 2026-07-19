@@ -395,3 +395,44 @@ h2.landing-info-h2 {
     font-size: 75px;
   }
 }
+
+/* ── Scrolling Text Marquee Divider ── */
+.marquee-divider {
+  width: 100%;
+  overflow: hidden;
+  padding: 30px 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  border-top: 1px dashed rgba(255, 255, 255, 0.1);
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+  margin: 80px auto;
+  max-width: var(--cMaxWidth);
+}
+.marquee-text {
+  font-size: 55px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.18);
+  letter-spacing: 4px;
+  padding-right: 40px;
+  display: inline-block;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+.marquee-text:hover {
+  -webkit-text-stroke: 1px var(--accentColor);
+  color: rgba(94, 234, 212, 0.05);
+  text-shadow: 0 0 15px rgba(94, 234, 212, 0.2);
+}
+@media screen and (max-width: 768px) {
+  .marquee-divider {
+    padding: 20px 0;
+    margin: 40px auto;
+  }
+  .marquee-text {
+    font-size: 35px;
+    letter-spacing: 2px;
+  }
+}

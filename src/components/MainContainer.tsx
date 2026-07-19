@@ -9,6 +9,7 @@ import SocialIcons from "./SocialIcons";
 import WhatIDo from "./WhatIDo";
 import Work from "./Work";
 import setSplitText from "./utils/splitText";
+import Marquee from "react-fast-marquee";
 
 const TechStack = lazy(() => import("./TechStack"));
 
@@ -41,6 +42,11 @@ const MainContainer = ({ children }: PropsWithChildren) => {
             <Landing>{!isDesktopView && children}</Landing>
             <About />
             <WhatIDo />
+            <div className="marquee-divider">
+              <Marquee speed={65} gradient={false} direction="left">
+                <span className="marquee-text">AI &amp; MACHINE LEARNING • FULL-STACK DEVELOPMENT • SOFTWARE SOLUTIONS • WORKFLOW AUTOMATION • COMPUTER VISION • SUPABASE • PYTHON • REACT • NODE • &nbsp;</span>
+              </Marquee>
+            </div>
             <Career />
             <Work />
             {isDesktopView && (

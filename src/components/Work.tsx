@@ -20,7 +20,7 @@ const projects: Project[] = [
     category: "Interactive Geographic & Cultural Platform",
     tools: "JavaScript, Node.js, APIs, JSON, Git",
     image: "/images/know_about_india.png",
-    link: "https://github.com/dakshshah05",
+    link: "https://knowaboutindia-gamma.vercel.app/",
     content: (
       <div className="project-detail-content">
         <p className="project-desc">
@@ -49,7 +49,7 @@ const projects: Project[] = [
     category: "IoT, Automation & Computer Vision Platform",
     tools: "Python, OpenCV, Automation, React.js",
     image: "/images/smart_energy.png",
-    link: "https://github.com/dakshshah05",
+    link: "https://smart-energy-system-beta.vercel.app/",
     content: (
       <div className="project-detail-content">
         <p className="project-desc">
@@ -77,7 +77,7 @@ const projects: Project[] = [
     category: "Centralized Academic Sharing Portal",
     tools: "React, Supabase, JavaScript, Vercel",
     image: "/images/campus_resources.png",
-    link: "https://github.com/dakshshah05",
+    link: "https://alt-f4-christ-vtxx.vercel.app/",
     content: (
       <div className="project-detail-content">
         <p className="project-desc">
@@ -105,7 +105,7 @@ const projects: Project[] = [
     category: "Corporate Web Platform",
     tools: "React.js, HTML, CSS, JavaScript",
     image: "/images/hojai_food.png",
-    link: "https://github.com/dakshshah05",
+    link: "https://hojai-food.vercel.app/",
     content: (
       <div className="project-detail-content">
         <p className="project-desc">
@@ -133,7 +133,7 @@ const projects: Project[] = [
     category: "Full-Stack Registration & Automation App",
     tools: "Node.js, Express, React, MongoDB, APIs",
     image: "/images/sdg_registration.png",
-    link: "https://github.com/dakshshah05",
+    link: "https://sdg-registration.vercel.app/",
     content: (
       <div className="project-detail-content">
         <p className="project-desc">
@@ -161,7 +161,7 @@ const projects: Project[] = [
     category: "AI Chatbot & RAG Assistant",
     tools: "Python, LangChain, RAG, OpenAI API, Streamlit",
     image: "/images/legal_saathi.png",
-    link: "https://github.com/dakshshah05",
+    link: "https://legal-sathi-rho.vercel.app/",
     content: (
       <div className="project-detail-content">
         <p className="project-desc">
@@ -189,7 +189,7 @@ const projects: Project[] = [
     category: "NGO Coordination Platform",
     tools: "React, Node.js, SQL, Supabase",
     image: "/images/seva_setu.png",
-    link: "https://github.com/dakshshah05",
+    link: "https://seva-setu-pink.vercel.app/",
     content: (
       <div className="project-detail-content">
         <p className="project-desc">
@@ -217,7 +217,7 @@ const projects: Project[] = [
     category: "AI Task Automation Agent",
     tools: "Python, LLMs, Automation, SMTP, APIs",
     image: "/images/aura_ai.png",
-    link: "https://github.com/dakshshah05",
+    link: "https://nlp-project-kappa.vercel.app/",
     content: (
       <div className="project-detail-content">
         <p className="project-desc">
@@ -438,7 +438,7 @@ const Work = () => {
                           rel="noreferrer"
                           className="modal-action-btn"
                         >
-                          View Source Code
+                          Visit Live Site
                         </a>
                       </motion.div>
                     </div>

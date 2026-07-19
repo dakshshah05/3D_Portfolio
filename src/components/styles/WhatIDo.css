@@ -207,6 +207,25 @@
 .what-content-in {
   height: 100%;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.what-content-in h5,
+.what-content-flex {
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: opacity 0.3s ease, max-height 0.4s ease, margin 0.3s ease;
+  margin: 0;
+}
+.what-noTouch:hover .what-content-in h5,
+.what-content-active .what-content-in h5,
+.what-noTouch:hover .what-content-flex,
+.what-content-active .what-content-flex {
+  opacity: 1;
+  max-height: 250px;
+  margin-top: 15px;
+  margin-bottom: 5px;
 }
 .what-content-in h5 {
   font-weight: 300;
@@ -214,7 +233,6 @@
   font-size: 12px;
   letter-spacing: 1px;
   font-family: "Geist", sans-serif;
-  margin-bottom: 5px;
 }
 @keyframes whatBorders {
   80% {

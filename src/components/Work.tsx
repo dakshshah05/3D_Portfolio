@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { createPortal } from "react-dom";
 import "./styles/Work.css";
 
 interface Project {
@@ -156,97 +157,100 @@ const Work = () => {
         </div>
 
         {/* Expandable Details Modal Overlay */}
-        <AnimatePresence>
-          {activeProject && (
-            <div className="modal-root">
-              {/* Blur Backdrop */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                onClick={() => setActiveProject(null)}
-                className="modal-backdrop"
-              />
-
-              {/* Expanded Card Modal */}
-              <motion.div
-                layoutId={`expandable-card-${activeProject.title}`}
-                className="modal-card"
-              >
-                {/* Close Button */}
-                <button
+        {typeof document !== "undefined" && createPortal(
+          <AnimatePresence>
+            {activeProject && (
+              <div className="modal-root">
+                {/* Blur Backdrop */}
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
                   onClick={() => setActiveProject(null)}
-                  className="modal-close-btn"
-                  aria-label="Close modal"
+                  className="modal-backdrop"
+                />
+
+                {/* Expanded Card Modal */}
+                <motion.div
+                  layoutId={`expandable-card-${activeProject.title}`}
+                  className="modal-card"
                 >
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
+                  {/* Close Button */}
+                  <button
+                    onClick={() => setActiveProject(null)}
+                    className="modal-close-btn"
+                    aria-label="Close modal"
                   >
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                  </svg>
-                </button>
-
-                {/* Left Side: Image */}
-                <div className="modal-image-side">
-                  <motion.img
-                    layoutId={`image-expandable-card-${activeProject.title}`}
-                    src={activeProject.image}
-                    alt={activeProject.title}
-                  />
-                  <div className="modal-image-gradient" />
-                </div>
-
-                {/* Right Side: Detailed Info */}
-                <div className="modal-info-side">
-                  <motion.p
-                    layoutId={`category-expandable-card-${activeProject.title}`}
-                    className="modal-category"
-                  >
-                    {activeProject.category}
-                  </motion.p>
-                  <motion.h3
-                    layoutId={`title-expandable-card-${activeProject.title}`}
-                    className="modal-title"
-                  >
-                    {activeProject.title}
-                  </motion.h3>
-
-                  <motion.div
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: 10 }}
-                    transition={{ delay: 0.2 }}
-                    className="modal-scroll-content"
-                  >
-                    {activeProject.content}
-
-                    <div className="project-detail-section">
-                      <h4>Technologies Used</h4>
-                      <p className="project-detail-tools">{activeProject.tools}</p>
-                    </div>
-
-                    <a
-                      href={activeProject.link}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="modal-action-btn"
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
                     >
-                      View Source Code
-                    </a>
-                  </motion.div>
-                </div>
-              </motion.div>
-            </div>
-          )}
-        </AnimatePresence>
+                      <line x1="18" y1="6" x2="6" y2="18"></line>
+                      <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                  </button>
+
+                  {/* Left Side: Image */}
+                  <div className="modal-image-side">
+                    <motion.img
+                      layoutId={`image-expandable-card-${activeProject.title}`}
+                      src={activeProject.image}
+                      alt={activeProject.title}
+                    />
+                    <div className="modal-image-gradient" />
+                  </div>
+
+                  {/* Right Side: Detailed Info */}
+                  <div className="modal-info-side">
+                    <motion.p
+                      layoutId={`category-expandable-card-${activeProject.title}`}
+                      className="modal-category"
+                    >
+                      {activeProject.category}
+                    </motion.p>
+                    <motion.h3
+                      layoutId={`title-expandable-card-${activeProject.title}`}
+                      className="modal-title"
+                    >
+                      {activeProject.title}
+                    </motion.h3>
+
+                    <motion.div
+                      initial={{ opacity: 0, x: 20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: 10 }}
+                      transition={{ delay: 0.2 }}
+                      className="modal-scroll-content"
+                    >
+                      {activeProject.content}
+
+                      <div className="project-detail-section">
+                        <h4>Technologies Used</h4>
+                        <p className="project-detail-tools">{activeProject.tools}</p>
+                      </div>
+
+                      <a
+                        href={activeProject.link}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="modal-action-btn"
+                      >
+                        View Source Code
+                      </a>
+                    </motion.div>
+                  </div>
+                </motion.div>
+              </div>
+            )}
+          </AnimatePresence>,
+          document.body
+        )}
       </div>
     </div>
   );

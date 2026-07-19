@@ -1,6 +1,8 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { createPortal } from "react-dom";
+import gsap from "gsap";
+import { MdArrowBack, MdArrowForward } from "react-icons/md";
 import "./styles/Work.css";
 
 interface Project {
@@ -242,6 +244,49 @@ const projects: Project[] = [
 
 const Work = () => {
   const [activeProject, setActiveProject] = useState<Project | null>(null);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const targetRotation = useRef(0);
+
+  const rotateTo = (index: number) => {
+    let diff = index - currentIndex;
+    const anglePerCard = 360 / projects.length;
+    targetRotation.current = targetRotation.current - diff * anglePerCard;
+
+    const wrappedIndex = ((index % projects.length) + projects.length) % projects.length;
+    setCurrentIndex(wrappedIndex);
+
+    if (trackRef.current) {
+      gsap.to(trackRef.current, {
+        rotateY: targetRotation.current,
+        duration: 0.8,
+        ease: "power2.out",
+      });
+    }
+  };
+
+  const handleNext = () => {
+    rotateTo(currentIndex + 1);
+  };
+
+  const handlePrev = () => {
+    rotateTo(currentIndex - 1);
+  };
+
+  const handleCardClick = (projectIndex: number, project: Project) => {
+    if (projectIndex === currentIndex) {
+      setActiveProject(project);
+    } else {
+      let diff = projectIndex - currentIndex;
+      const half = projects.length / 2;
+      if (diff > half) {
+        diff -= projects.length;
+      } else if (diff < -half) {
+        diff += projects.length;
+      }
+      rotateTo(currentIndex + diff);
+    }
+  };
 
   return (
     <div className="work-section" id="work">
@@ -250,147 +295,159 @@ const Work = () => {
           My <span>Projects</span>
         </h2>
 
-        {/* Projects Grid */}
-        <div className="project-grid">
-          {projects.map((project, index) => {
-            const layoutId = `expandable-card-${project.title}`;
-            return (
-              <motion.div
-                key={index}
-                layoutId={layoutId}
-                onClick={() => setActiveProject(project)}
-                className="project-card"
-                whileHover="hover"
-                data-cursor="disable"
-              >
-                <div className="project-card-image-container">
-                  <motion.img
-                    layoutId={`image-${layoutId}`}
-                    src={project.image}
-                    alt={project.title}
-                    className="project-card-img"
-                    variants={{
-                      hover: { scale: 1.05 },
-                    }}
-                    transition={{ duration: 0.3 }}
-                  />
-                  <div className="project-card-overlay" />
-                </div>
-                
-                <div className="project-card-info">
-                  <motion.p
-                    layoutId={`category-${layoutId}`}
-                    className="project-card-category"
+        {/* 3D Carousel Scene */}
+        <div className="carousel-3d-wrapper">
+          {/* Prev Arrow */}
+          <button
+            className="carousel-3d-arrow carousel-3d-arrow-left"
+            onClick={handlePrev}
+            aria-label="Previous project"
+            data-cursor="disable"
+          >
+            <MdArrowBack />
+          </button>
+
+          <div className="carousel-3d-scene">
+            <div className="carousel-3d-track" ref={trackRef}>
+              {projects.map((project, index) => {
+                const angle = (360 / projects.length) * index;
+                const isCurrent = index === currentIndex;
+                return (
+                  <div
+                    key={index}
+                    className={`carousel-3d-card ${isCurrent ? "active" : ""}`}
+                    style={{
+                      "--card-angle": `${angle}deg`,
+                    } as React.CSSProperties}
+                    onClick={() => handleCardClick(index, project)}
+                    data-cursor="disable"
                   >
-                    {project.category}
-                  </motion.p>
-                  <motion.h3
-                    layoutId={`title-${layoutId}`}
-                    className="project-card-title"
-                  >
-                    {project.title}
-                  </motion.h3>
-                </div>
-              </motion.div>
-            );
-          })}
+                    <div className="project-card-image-container">
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        className="project-card-img"
+                      />
+                      <div className="project-card-overlay" />
+                    </div>
+
+                    <div className="project-card-info">
+                      <p className="project-card-category">{project.category}</p>
+                      <h3 className="project-card-title">{project.title}</h3>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Next Arrow */}
+          <button
+            className="carousel-3d-arrow carousel-3d-arrow-right"
+            onClick={handleNext}
+            aria-label="Next project"
+            data-cursor="disable"
+          >
+            <MdArrowForward />
+          </button>
         </div>
 
         {/* Expandable Details Modal Overlay */}
-        {typeof document !== "undefined" && createPortal(
-          <AnimatePresence>
-            {activeProject && (
-              <div className="modal-root">
-                {/* Blur Backdrop */}
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  onClick={() => setActiveProject(null)}
-                  className="modal-backdrop"
-                />
-
-                {/* Expanded Card Modal */}
-                <motion.div
-                  layoutId={`expandable-card-${activeProject.title}`}
-                  className="modal-card"
-                >
-                  {/* Close Button */}
-                  <button
+        {typeof document !== "undefined" &&
+          createPortal(
+            <AnimatePresence>
+              {activeProject && (
+                <div className="modal-root">
+                  {/* Blur Backdrop */}
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
                     onClick={() => setActiveProject(null)}
-                    className="modal-close-btn"
-                    aria-label="Close modal"
+                    className="modal-backdrop"
+                  />
+
+                  {/* Expanded Card Modal */}
+                  <motion.div
+                    layoutId={`expandable-card-${activeProject.title}`}
+                    className="modal-card"
                   >
-                    <svg
-                      width="18"
-                      height="18"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
+                    {/* Close Button */}
+                    <button
+                      onClick={() => setActiveProject(null)}
+                      className="modal-close-btn"
+                      aria-label="Close modal"
                     >
-                      <line x1="18" y1="6" x2="6" y2="18"></line>
-                      <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                  </button>
-
-                  {/* Left Side: Image */}
-                  <div className="modal-image-side">
-                    <motion.img
-                      layoutId={`image-expandable-card-${activeProject.title}`}
-                      src={activeProject.image}
-                      alt={activeProject.title}
-                    />
-                    <div className="modal-image-gradient" />
-                  </div>
-
-                  {/* Right Side: Detailed Info */}
-                  <div className="modal-info-side">
-                    <motion.p
-                      layoutId={`category-expandable-card-${activeProject.title}`}
-                      className="modal-category"
-                    >
-                      {activeProject.category}
-                    </motion.p>
-                    <motion.h3
-                      layoutId={`title-expandable-card-${activeProject.title}`}
-                      className="modal-title"
-                    >
-                      {activeProject.title}
-                    </motion.h3>
-
-                    <motion.div
-                      initial={{ opacity: 0, x: 20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0, x: 10 }}
-                      transition={{ delay: 0.2 }}
-                      className="modal-scroll-content"
-                    >
-                      {activeProject.content}
-
-                      <div className="project-detail-section">
-                        <h4>Technologies Used</h4>
-                        <p className="project-detail-tools">{activeProject.tools}</p>
-                      </div>
-
-                      <a
-                        href={activeProject.link}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="modal-action-btn"
+                      <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
                       >
-                        View Source Code
-                      </a>
-                    </motion.div>
-                  </div>
-                </motion.div>
-              </div>
-            )}
-          </AnimatePresence>,
-          document.body
-        )}
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                      </svg>
+                    </button>
+
+                    {/* Left Side: Image */}
+                    <div className="modal-image-side">
+                      <motion.img
+                        layoutId={`image-expandable-card-${activeProject.title}`}
+                        src={activeProject.image}
+                        alt={activeProject.title}
+                      />
+                      <div className="modal-image-gradient" />
+                    </div>
+
+                    {/* Right Side: Detailed Info */}
+                    <div className="modal-info-side">
+                      <motion.p
+                        layoutId={`category-expandable-card-${activeProject.title}`}
+                        className="modal-category"
+                      >
+                        {activeProject.category}
+                      </motion.p>
+                      <motion.h3
+                        layoutId={`title-expandable-card-${activeProject.title}`}
+                        className="modal-title"
+                      >
+                        {activeProject.title}
+                      </motion.h3>
+
+                      <motion.div
+                        initial={{ opacity: 0, x: 20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: 10 }}
+                        transition={{ delay: 0.2 }}
+                        className="modal-scroll-content"
+                      >
+                        {activeProject.content}
+
+                        <div className="project-detail-section">
+                          <h4>Technologies Used</h4>
+                          <p className="project-detail-tools">{activeProject.tools}</p>
+                        </div>
+
+                        <a
+                          href={activeProject.link}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="modal-action-btn"
+                        >
+                          View Source Code
+                        </a>
+                      </motion.div>
+                    </div>
+                  </motion.div>
+                </div>
+              )}
+            </AnimatePresence>,
+            document.body
+          )}
       </div>
     </div>
   );

@@ -21,163 +21,331 @@
   margin: auto;
 }
 
-/* ── Carousel ── */
-.carousel-wrapper {
+/* ── Projects Grid ── */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.project-card {
+  position: relative;
+  height: 380px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: rgba(255, 255, 255, 0.02);
+  cursor: pointer;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(5px);
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card-image-container {
   position: relative;
   width: 100%;
-}
-
-.carousel-track-container {
+  height: 72%;
   overflow: hidden;
+}
+
+.project-card-img {
   width: 100%;
-  border-top: 1px solid #363636;
-  border-bottom: 1px solid #363636;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
-.carousel-track {
-  display: flex;
-  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: transform;
+.project-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(10, 14, 23, 0.9) 0%, rgba(10, 14, 23, 0.2) 60%, transparent 100%);
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
 }
 
-.carousel-slide {
-  min-width: 100%;
-  flex-shrink: 0;
+.project-card:hover .project-card-overlay {
+  opacity: 1;
+}
+
+.project-card-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 24px;
   box-sizing: border-box;
-  padding: 50px 0;
+  transform: translateY(10px);
+  transition: transform 0.3s ease;
 }
 
-.carousel-content {
+.project-card:hover .project-card-info {
+  transform: translateY(0);
+}
+
+.project-card-category {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--accentColor);
+  letter-spacing: 1.5px;
+  margin: 0 0 6px 0;
+}
+
+.project-card-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+/* ── Expandable Modal Overlay ── */
+.modal-root {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
   display: flex;
   align-items: center;
-  gap: 60px;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(5, 8, 16, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.modal-card {
+  position: relative;
   width: 100%;
-}
-
-.carousel-info {
-  flex: 1;
+  max-width: 950px;
+  height: 80vh;
+  max-height: 700px;
+  background-color: #0e1320;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  overflow: hidden;
+  z-index: 10;
   display: flex;
-  gap: 30px;
-  align-items: flex-start;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
 }
 
-.carousel-number h3 {
-  font-size: 60px;
-  line-height: 1;
+.modal-close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 25;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: rgba(10, 14, 23, 0.6);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+}
+
+.modal-close-btn:hover {
+  background-color: var(--accentColor);
+  color: #0a0e17;
+  border-color: var(--accentColor);
+  box-shadow: 0 0 15px rgba(94, 234, 212, 0.3);
+}
+
+.modal-image-side {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.modal-image-side img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modal-image-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 80%, #0e1320 100%);
+}
+
+.modal-info-side {
+  width: 50%;
+  height: 100%;
+  padding: 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  background-color: #0e1320;
+}
+
+.modal-category {
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--accentColor);
+  letter-spacing: 2px;
+  margin: 0 0 8px 0;
+}
+
+.modal-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 24px 0;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.modal-scroll-content {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding-right: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Custom Scrollbar for Modal content */
+.modal-scroll-content::-webkit-scrollbar {
+  width: 5px;
+}
+
+.modal-scroll-content::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 4px;
+}
+
+.modal-scroll-content::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+.modal-scroll-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ── Project Details Layout ── */
+.project-detail-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.project-desc {
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.75);
   margin: 0;
-  font-weight: 600;
-  opacity: 0.3;
 }
 
-.carousel-details {
+.project-detail-section h4 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 10px 0;
+}
+
+.project-detail-section p {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.65);
+  margin: 0;
+}
+
+.project-detail-section ul {
+  margin: 0;
+  padding-left: 20px;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.carousel-details h4 {
-  font-size: 28px;
-  font-weight: 500;
-  margin: 0;
-}
-
-.carousel-category {
-  font-weight: 200;
-  color: #adacac;
-  margin: 0;
-  font-size: 16px;
-}
-
-.carousel-tools {
-  margin-top: 16px;
-}
-
-.carousel-tools .tools-label {
+.project-detail-section li {
   font-size: 14px;
-  font-weight: 400;
-  opacity: 0.6;
-  text-transform: uppercase;
-  letter-spacing: 1px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.65);
 }
 
-.carousel-tools p {
-  font-weight: 200;
-  color: #adacac;
-  margin: 6px 0 0;
-  font-size: 15px;
+.project-detail-tools {
+  font-family: monospace;
+  color: var(--accentColor) !important;
+  background-color: rgba(94, 234, 212, 0.04);
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(94, 234, 212, 0.1);
 }
 
-.carousel-image-wrapper {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-/* ── Navigation Arrows ── */
-.carousel-arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 10;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #eae5ec;
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 22px;
-  cursor: pointer;
+.modal-action-btn {
+  align-self: flex-start;
+  padding: 12px 28px;
+  background-color: var(--accentColor);
+  color: #0a0e17;
+  font-weight: 600;
+  border-radius: 8px;
+  text-decoration: none;
   transition: all 0.3s ease;
-  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 14px rgba(94, 234, 212, 0.25);
+  margin-top: 10px;
 }
 
-.carousel-arrow:hover {
-  background: rgba(94, 234, 212, 0.15);
-  border-color: var(--accentColor);
-  color: var(--accentColor);
-  box-shadow: 0 0 20px rgba(94, 234, 212, 0.15);
+.modal-action-btn:hover {
+  opacity: 0.95;
+  box-shadow: 0 6px 20px rgba(94, 234, 212, 0.4);
 }
 
-.carousel-arrow-left {
-  left: -70px;
+/* Responsive Grid and Modal */
+@media screen and (max-width: 1024px) {
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
 }
 
-.carousel-arrow-right {
-  right: -70px;
-}
-
-/* ── Dot Indicators ── */
-.carousel-dots {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 35px;
-}
-
-.carousel-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  background: transparent;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  padding: 0;
-}
-
-.carousel-dot:hover {
-  border-color: var(--accentColor);
-  background: rgba(94, 234, 212, 0.2);
-}
-
-.carousel-dot-active {
-  background: var(--accentColor);
-  border-color: var(--accentColor);
-  box-shadow: 0 0 8px rgba(94, 234, 212, 0.4);
+@media screen and (max-width: 768px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  
+  .modal-card {
+    flex-direction: column;
+    height: 90vh;
+    max-height: none;
+  }
+  
+  .modal-image-side {
+    width: 100%;
+    height: 40%;
+    flex-shrink: 0;
+  }
+  
+  .modal-image-gradient {
+    background: linear-gradient(0deg, #0e1320 0%, transparent 100%);
+  }
+  
+  .modal-info-side {
+    width: 100%;
+    height: 60%;
+    padding: 24px;
+  }
+  
+  .modal-title {
+    font-size: 26px;
+    margin-bottom: 16px;
+  }
 }
 
 /* ── Work Image (reused) ── */

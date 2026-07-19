@@ -98,6 +98,146 @@ const projects: Project[] = [
       </div>
     ),
   },
+  {
+    title: "Hojai Food Pvt Ltd",
+    category: "Corporate Web Platform",
+    tools: "React.js, HTML, CSS, JavaScript",
+    image: "/images/hojai_food.png",
+    link: "https://github.com/dakshshah05",
+    content: (
+      <div className="project-detail-content">
+        <p className="project-desc">
+          A modern digital platform developed to represent the operations, product catalog, and brand presence of Hojai Food Product Private Limited in the food processing and flour milling industry.
+        </p>
+        <div className="project-detail-section">
+          <h4>Key Features</h4>
+          <ul>
+            <li>Comprehensive product catalog showcasing grain and flour milling variants.</li>
+            <li>Detailed operational history and manufacturing process overview.</li>
+            <li>Clean, responsive business communication pathways and inquiry forms.</li>
+          </ul>
+        </div>
+        <div className="project-detail-section">
+          <h4>Role & Contribution</h4>
+          <p>
+            Developed the frontend interface, styled the product grid layouts using modern UI guidelines, and optimized load times for corporate assets.
+          </p>
+        </div>
+      </div>
+    ),
+  },
+  {
+    title: "SDG Registration & ID Generator",
+    category: "Full-Stack Registration & Automation App",
+    tools: "Node.js, Express, React, MongoDB, APIs",
+    image: "/images/sdg_registration.png",
+    link: "https://github.com/dakshshah05",
+    content: (
+      <div className="project-detail-content">
+        <p className="project-desc">
+          A full-stack web application designed to automate event registration and ID card generation processes for SDG-related initiatives and academic gatherings.
+        </p>
+        <div className="project-detail-section">
+          <h4>Key Features</h4>
+          <ul>
+            <li>Streamlined student registration forms with secure image upload capabilities.</li>
+            <li>Automated ID card generation engine compiling user details into print-ready PDF/image layouts.</li>
+            <li>Administrative dashboard panel to manage registrations and exports.</li>
+          </ul>
+        </div>
+        <div className="project-detail-section">
+          <h4>Role & Contribution</h4>
+          <p>
+            Configured the full-stack database schemas, designed the automated canvas rendering script for compiling ID card elements, and set up Express server routes.
+          </p>
+        </div>
+      </div>
+    ),
+  },
+  {
+    title: "Legal Saathi",
+    category: "AI Chatbot & RAG Assistant",
+    tools: "Python, LangChain, RAG, OpenAI API, Streamlit",
+    image: "/images/legal_saathi.png",
+    link: "https://github.com/dakshshah05",
+    content: (
+      <div className="project-detail-content">
+        <p className="project-desc">
+          A Retrieval-Augmented Generation (RAG) based legal assistant chatbot trained on legal codes and documents to answer complex inquiries and summarize statutes.
+        </p>
+        <div className="project-detail-section">
+          <h4>Key Features</h4>
+          <ul>
+            <li>Intelligent legal query matching utilizing vector databases.</li>
+            <li>Detailed citation of sources and legal codes supporting the chatbot answers.</li>
+            <li>User-friendly dashboard interface for text queries and document uploads.</li>
+          </ul>
+        </div>
+        <div className="project-detail-section">
+          <h4>Role & Contribution</h4>
+          <p>
+            Built the RAG pipeline using LangChain, configured document parsing scripts, and integrated OpenAI API connections for structured summarizations.
+          </p>
+        </div>
+      </div>
+    ),
+  },
+  {
+    title: "Seva Setu",
+    category: "NGO Coordination Platform",
+    tools: "React, Node.js, SQL, Supabase",
+    image: "/images/seva_setu.png",
+    link: "https://github.com/dakshshah05",
+    content: (
+      <div className="project-detail-content">
+        <p className="project-desc">
+          A centralized, feature-rich community portal connecting volunteers, donors, and non-profit organizations to streamline donation drives, campaigns, and scheduling.
+        </p>
+        <div className="project-detail-section">
+          <h4>Key Features</h4>
+          <ul>
+            <li>Volunteering opportunity matching based on coordinates and interests.</li>
+            <li>Secure donation portal integration with real-time campaign progression trackers.</li>
+            <li>NGO registration system with verified catalog listings and resource sharing tables.</li>
+          </ul>
+        </div>
+        <div className="project-detail-section">
+          <h4>Role & Contribution</h4>
+          <p>
+            Managed database schema tables on Supabase, designed the map integrations for volunteering drives, and developed the donor checkout layouts.
+          </p>
+        </div>
+      </div>
+    ),
+  },
+  {
+    title: "Aura AI",
+    category: "AI Task Automation Agent",
+    tools: "Python, LLMs, Automation, SMTP, APIs",
+    image: "/images/aura_ai.png",
+    link: "https://github.com/dakshshah05",
+    content: (
+      <div className="project-detail-content">
+        <p className="project-desc">
+          A workflow automation AI agent designed to perform complex operations asynchronously, including gathering information, compiling research into PDFs, and emailing reports.
+        </p>
+        <div className="project-detail-section">
+          <h4>Key Features</h4>
+          <ul>
+            <li>Dynamic PDF document compilation engine driven by user prompt parameters.</li>
+            <li>Automated email delivery pipeline configured with SMTP routing.</li>
+            <li>Multi-agent orchestration workflows allowing complex chain of thought execution.</li>
+          </ul>
+        </div>
+        <div className="project-detail-section">
+          <h4>Role & Contribution</h4>
+          <p>
+            Constructed the core agent workflow pipeline, configured SMTP email dispatch libraries, and designed the PDF generator templates.
+          </p>
+        </div>
+      </div>
+    ),
+  },
 ];
 
 const Work = () => {

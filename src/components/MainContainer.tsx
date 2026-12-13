@@ -10,6 +10,13 @@ import WhatIDo from "./WhatIDo";
 import Work from "./Work";
 import setSplitText from "./utils/splitText";
 import Marquee from "react-fast-marquee";
+import MeetMe from "./MeetMe";
+import Achievements from "./Achievements";
+import MenuOverlay from "./MenuOverlay";
+import ScrollProgress from "./ScrollProgress";
+
+const DomeGallery = lazy(() => import("./DomeGallery"));
+const GitHubCarousel = lazy(() => import("./GitHubCarousel"));
 
 const TechStack = lazy(() => import("./TechStack"));
 
@@ -32,8 +39,11 @@ const MainContainer = ({ children }: PropsWithChildren) => {
 
   return (
     <div className="container-main">
+      <ScrollProgress />
+      <div className="grain" aria-hidden />
       <Cursor />
       <Navbar />
+      <MenuOverlay />
       <SocialIcons />
       {isDesktopView && children}
       <div id="smooth-wrapper">
@@ -44,11 +54,17 @@ const MainContainer = ({ children }: PropsWithChildren) => {
             <WhatIDo />
             <div className="marquee-divider">
               <Marquee speed={65} gradient={false} direction="left">
-                <span className="marquee-text">AI &amp; MACHINE LEARNING • FULL-STACK DEVELOPMENT • SOFTWARE SOLUTIONS • WORKFLOW AUTOMATION • COMPUTER VISION • SUPABASE • PYTHON • REACT • NODE • &nbsp;</span>
+                <span className="marquee-text">AI &amp; MACHINE LEARNING • LLM SECURITY • FULL-STACK DEVELOPMENT • GROWTH @ PLANIGO • COMPUTER VISION • ALGORITHMS • PYTHON • REACT • TYPESCRIPT • FASTAPI • &nbsp;</span>
               </Marquee>
             </div>
             <Career />
+            <MeetMe />
+            <Achievements />
             <Work />
+            <Suspense fallback={null}>
+              <DomeGallery />
+              <GitHubCarousel />
+            </Suspense>
             {isDesktopView && (
               <Suspense fallback={<div>Loading....</div>}>
                 <TechStack />

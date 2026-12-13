@@ -3,6 +3,35 @@ import { DRACOLoader, GLTF, GLTFLoader } from "three-stdlib";
 import { setCharTimeline, setAllTimeline } from "../../utils/GsapScroll";
 import { decryptFile } from "./decrypt";
 
+const recolor = (mesh: THREE.Mesh, props: Partial<THREE.MeshStandardMaterial>) => {
+  const mat = (mesh.material as THREE.Material).clone() as THREE.MeshStandardMaterial;
+  Object.assign(mat, props);
+  mesh.material = mat;
+};
+
+const applyDakshLook = (mesh: THREE.Mesh) => {
+  // GLTFLoader strips "." from node names (CAP.002 -> CAP002), so compare without dots
+  const name = mesh.name.replace(/\./g, "");
+  if (name === "CAP001") {
+    // cap dome becomes a short, dark, slightly glossy hair volume
+    recolor(mesh, { color: new THREE.Color("#1b120c"), roughness: 0.92, metalness: 0 });
+  } else if (name === "CAP002") {
+    mesh.visible = false;
+  } else if (name === "BODYSHIRT") {
+    // black polo
+    recolor(mesh, { color: new THREE.Color("#141414"), roughness: 0.85 });
+  } else if (name === "Pant") {
+    // light-wash denim
+    recolor(mesh, { color: new THREE.Color("#9fb6cf"), roughness: 0.9 });
+  } else if (name === "Hair") {
+    recolor(mesh, { color: new THREE.Color("#1b120c"), roughness: 0.65 });
+  } else if (name === "Eyebrow") {
+    recolor(mesh, { color: new THREE.Color("#3a2a20") });
+  } else if (name === "Shoe") {
+    recolor(mesh, { color: new THREE.Color("#f4f4f4") });
+  }
+};
+
 const setCharacter = (
   renderer: THREE.WebGLRenderer,
   scene: THREE.Scene,
@@ -32,17 +61,10 @@ const setCharacter = (
               if (child.isMesh) {
                 const mesh = child as THREE.Mesh;
 
-                // Change clothing colors to match site theme
+                // Style the avatar after Daksh: no cap, short dark hair,
+                // black polo, light-wash denim, warm medium skin tone.
                 if (mesh.material) {
-                  if (mesh.name === "BODY.SHIRT") { // The shirt mesh
-                    const newMat = (mesh.material as THREE.Material).clone() as THREE.MeshStandardMaterial;
-                    newMat.color = new THREE.Color("#8B4513");
-                    mesh.material = newMat;
-                  } else if (mesh.name === "Pant") {
-                    const newMat = (mesh.material as THREE.Material).clone() as THREE.MeshStandardMaterial;
-                    newMat.color = new THREE.Color("#000000");
-                    mesh.material = newMat;
-                  }
+                  applyDakshLook(mesh);
                 }
 
                 child.castShadow = true;

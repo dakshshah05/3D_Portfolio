@@ -1,0 +1,117 @@
+.achievements {
+  position: relative;
+  width: 100%;
+  z-index: 2;
+}
+.ach-pin {
+  height: var(--vh);
+  width: var(--cWidth);
+  max-width: 1300px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: 40px;
+}
+.ach-side h2 {
+  font-size: clamp(42px, 6vw, 92px);
+  line-height: 0.95;
+  margin: 0 0 20px;
+  letter-spacing: -2px;
+}
+.ach-side h2 em {
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  color: var(--accentColor);
+}
+.ach-note {
+  color: #94a3b8;
+  margin: 0 0 24px;
+}
+.ach-progress {
+  width: 220px;
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+.ach-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #5eead4, #a78bfa);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.ach-stack {
+  position: relative;
+  height: 420px;
+}
+.ach-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 30px;
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--tone) 35%, transparent), transparent 60%),
+    linear-gradient(160deg, #141c30, #0b1020);
+  border: 1px solid color-mix(in srgb, var(--tone) 45%, transparent);
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.45);
+  transform-origin: 50% 0%;
+  will-change: transform;
+}
+.ach-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.ach-icon {
+  font-size: 46px;
+  width: 78px;
+  height: 78px;
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.ach-date {
+  font-family: "JetBrains Mono", monospace;
+  color: var(--tone);
+  border: 1px solid var(--tone);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+.ach-card h3 {
+  font-size: clamp(28px, 3vw, 42px);
+  margin: 34px 0 8px;
+  line-height: 1.05;
+}
+.ach-org {
+  color: var(--tone);
+  margin: 0 0 16px;
+}
+.ach-blurb {
+  color: #cbd5e1;
+  font-size: 18px;
+  margin: 0;
+}
+.ach-index {
+  margin-top: auto;
+  font-family: "JetBrains Mono", monospace;
+  color: #64748b;
+}
+@media (max-width: 900px) {
+  .ach-pin {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 24px;
+  }
+  .ach-stack {
+    height: 360px;
+  }
+  .ach-card {
+    padding: 26px;
+  }
+}

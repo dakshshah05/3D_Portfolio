@@ -1,0 +1,169 @@
+.dome-section {
+  position: relative;
+  z-index: 2;
+  padding: 60px 0 20px;
+}
+.dome-head {
+  width: var(--cWidth);
+  max-width: 1300px;
+  margin: 0 auto;
+  text-align: center;
+}
+.dome-head h2 {
+  font-size: clamp(40px, 6vw, 86px);
+  margin: 0;
+  line-height: 0.95;
+  letter-spacing: -2px;
+}
+.dome-head h2 em {
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  color: var(--accentColor);
+}
+.dome-hint {
+  color: #94a3b8;
+  margin: 12px 0 0;
+}
+.dome-stage {
+  position: relative;
+  height: 620px;
+  perspective: 620px;
+  perspective-origin: 50% 50%;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.dome-stage.grabbing {
+  cursor: grabbing;
+}
+.dome-sphere {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+.dome-tile {
+  all: unset;
+  position: absolute;
+  width: 230px;
+  height: 150px;
+  left: -115px;
+  top: -75px;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  backface-visibility: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  transition: filter 0.3s, box-shadow 0.3s;
+}
+.dome-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  pointer-events: none;
+  transition: transform 0.5s;
+}
+.dome-tile:hover {
+  box-shadow: 0 0 0 2px var(--accentColor), 0 0 40px rgba(94, 234, 212, 0.5);
+}
+.dome-tile:hover img {
+  transform: scale(1.08);
+}
+.dome-tile:focus-visible {
+  outline: 3px solid var(--accentColor);
+}
+.dome-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 45%, var(--backgroundColor) 92%),
+    linear-gradient(180deg, var(--backgroundColor), transparent 18%, transparent 82%, var(--backgroundColor));
+}
+.dome-zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: rgba(5, 8, 16, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  animation: domeFade 0.35s ease;
+}
+@keyframes domeFade {
+  from {
+    opacity: 0;
+  }
+}
+.dome-zoom-inner {
+  position: relative;
+  width: min(1100px, 92vw);
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 32px;
+  align-items: center;
+  perspective: 1200px;
+}
+.dome-zoom-inner > img {
+  width: 100%;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6);
+}
+.dome-zoom-info h3 {
+  font-size: clamp(30px, 3.4vw, 48px);
+  margin: 0 0 12px;
+  line-height: 1.05;
+}
+.dome-tools {
+  color: #94a3b8;
+}
+.dome-visit {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+  padding: 14px 22px;
+  border-radius: 999px;
+  background: var(--accentColor);
+  color: #04110f;
+  font-weight: 600;
+}
+.dome-visit:hover {
+  color: #04110f;
+  filter: brightness(1.1);
+}
+.dome-close {
+  all: unset;
+  position: absolute;
+  top: -54px;
+  right: 0;
+  font-size: 28px;
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+@media (max-width: 800px) {
+  .dome-stage {
+    height: 460px;
+  }
+  .dome-tile {
+    width: 170px;
+    height: 112px;
+    left: -85px;
+    top: -56px;
+  }
+  .dome-zoom-inner {
+    grid-template-columns: 1fr;
+  }
+}

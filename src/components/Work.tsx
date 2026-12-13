@@ -240,7 +240,104 @@ const projects: Project[] = [
       </div>
     ),
   },
+  ...[
+    {
+      title: "GoldenHour Router",
+      category: "Algorithm Visualizer · Emergency Dispatch",
+      tools: "JavaScript, Canvas, DP Bitmask, Branch & Bound",
+      image: "/images/goldenhour.webp",
+      link: "https://daa-woad.vercel.app/",
+      desc: "An interactive solver for the Minimum Total Weighted Latency Problem (the Traveling Repairman Problem with priority weights), built for disaster-relief dispatch and triage logistics.",
+      features: [
+        "Tactical map canvas: add, drag and delete hospitals, clinics and shelters with urgency weights.",
+        "Three solvers written from scratch: exact DP with bitmask, Branch & Bound backtracking and a greedy heuristic.",
+        "Live ambulance simulation with a weighted-delay penalty counter and a “Greedy Trap” preset that shows where heuristics fail.",
+      ],
+      role: "Designed the algorithms, the visual urgency system and the real-time route animation.",
+    },
+    {
+      title: "OWASP AI Security POC",
+      category: "LLM & Agentic AI Security Research",
+      tools: "Python, FastAPI, Claude, Gemini, MCP",
+      image: "/images/owasp_ai.webp",
+      link: "https://github.com/dakshshah05/owasp-ai-security-poc",
+      desc: "A proof-of-concept that demonstrates the OWASP LLM Top 10 and Agentic AI Top 10 (2026) risks with live attack simulations and mitigations tested on Claude and Gemini.",
+      features: [
+        "11 risk categories and 35+ test cases: prompt injection, goal hijack, tool misuse, memory poisoning and MCP risks.",
+        "Deliberately vulnerable chatbot and tool-using agent, paired with a mitigation layer for every risk.",
+        "Live dashboard that runs the attacks and compares vulnerable and protected behaviour.",
+      ],
+      role: "Built the FastAPI backend, the agent with sandboxed tools, the mitigation suite and the automated test runner.",
+    },
+    {
+      title: "ProofPilot AI",
+      category: "Evidence-first Research Workspace",
+      tools: "React, TypeScript, React Flow, Tailwind, Motion",
+      image: "/images/proofpilot.webp",
+      link: "https://github.com/dakshshah05/ProofPilot",
+      desc: "A BharatCode submission: a research workspace where every claim is backed by sources, with an evidence graph, a source inspector and a printable Evidence Passport.",
+      features: [
+        "Cinematic landing page and a local research workspace with streaming progress UI.",
+        "React Flow evidence graph that is lazy-loaded only when opened.",
+        "Honest error handling: no fabricated success, clearly labelled demo data.",
+      ],
+      role: "Designed and built the full interface and the research-service client contract.",
+    },
+    {
+      title: "Maitri — Homemade with Love",
+      category: "Food Brand Website & Ordering",
+      tools: "React 19, Vite, TypeScript, Motion",
+      image: "/images/maitri.webp",
+      link: "https://maitri-vert.vercel.app/",
+      desc: "Website for a homemade vegetarian food brand, with a flip-book menu, a live cake designer and QR-linked cooking guides. Orders go straight to WhatsApp.",
+      features: [
+        "Cake designer: pick size, flavour and design, see a live drawing and an estimated price.",
+        "Ready-to-eat guides with a water calculator and a cooking timer, linked from printable QR stickers.",
+        "Static, fast and tested: cart maths and menu consistency covered by tests.",
+      ],
+      role: "Sole designer and developer, from brand feel to deployment.",
+    },
+    {
+      title: "Search Agent Visualizer",
+      category: "AI Search Algorithms, Animated",
+      tools: "React, JavaScript, Graph Algorithms",
+      image: "/images/search_agent.webp",
+      link: "https://ai-cia-pearl.vercel.app/",
+      desc: "A premium interactive visualizer showing how an AI agent searches a tree from start state to goal, step by step.",
+      features: [
+        "BFS, DFS, UCS, Depth-Limited, Iterative Deepening and Bidirectional search.",
+        "Playback controls with frontier and explored-set highlighting.",
+        "Comparison dashboard for path cost, nodes expanded and completeness.",
+      ],
+      role: "Implemented every algorithm and the animated graph renderer.",
+    },
+  ].map((p) => ({
+    title: p.title,
+    category: p.category,
+    tools: p.tools,
+    image: p.image,
+    link: p.link,
+    content: (
+      <div className="project-detail-content">
+        <p className="project-desc">{p.desc}</p>
+        <div className="project-detail-section">
+          <h4>Key Features</h4>
+          <ul>
+            {p.features.map((f) => (
+              <li key={f}>{f}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="project-detail-section">
+          <h4>Role & Contribution</h4>
+          <p>{p.role}</p>
+        </div>
+      </div>
+    ),
+  })),
 ];
+
+export { projects };
 
 const Work = () => {
   const [activeProject, setActiveProject] = useState<Project | null>(null);

@@ -25,6 +25,8 @@ const Cursor = () => {
     const trailPoints: { x: number; y: number }[] = [];
     const maxPoints = 25;
     const ripples: { x: number; y: number; radius: number; alpha: number }[] = [];
+    const sparks: { x: number; y: number; vx: number; vy: number; life: number; hue: number; r: number }[] = [];
+    const palette = [168, 172, 262, 290, 330];
 
     // Track mouse coordinates
     const onMouseMove = (e: MouseEvent) => {
@@ -45,6 +47,20 @@ const Cursor = () => {
         radius: 5,
         alpha: 1,
       });
+      // Splash: a burst of colour droplets
+      for (let i = 0; i < 26; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const sp = 2 + Math.random() * 7;
+        sparks.push({
+          x: e.clientX,
+          y: e.clientY,
+          vx: Math.cos(a) * sp,
+          vy: Math.sin(a) * sp - 1.5,
+          life: 1,
+          hue: palette[Math.floor(Math.random() * palette.length)],
+          r: 2 + Math.random() * 4,
+        });
+      }
     };
 
     document.addEventListener("mousemove", onMouseMove);
@@ -119,6 +135,25 @@ const Cursor = () => {
         if (ripple.alpha <= 0) {
           ripples.splice(i, 1);
         }
+      }
+
+      // 5. Splash droplets
+      ctx.shadowBlur = 0;
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const p = sparks[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.94;
+        p.vy = p.vy * 0.94 + 0.25;
+        p.life -= 0.022;
+        if (p.life <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(${p.hue}, 90%, 68%, ${p.life})`;
+        ctx.fill();
       }
 
       animationId = requestAnimationFrame(loop);

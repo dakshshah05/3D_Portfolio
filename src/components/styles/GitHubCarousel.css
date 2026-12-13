@@ -1,0 +1,150 @@
+.gh-section {
+  position: relative;
+  z-index: 2;
+  padding: 80px 0;
+  overflow: hidden;
+}
+.gh-head {
+  width: var(--cWidth);
+  max-width: 1300px;
+  margin: 0 auto 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+.gh-head .mm-kicker {
+  width: 100%;
+}
+.gh-head h2 {
+  font-size: clamp(40px, 6vw, 86px);
+  margin: 0;
+  line-height: 0.95;
+  letter-spacing: -2px;
+}
+.gh-head h2 em {
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  color: var(--accentColor);
+}
+.gh-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: transform 0.25s, background 0.3s, color 0.3s;
+}
+.gh-all:hover {
+  background: var(--accentColor);
+  color: #04110f;
+}
+.gh-row {
+  display: flex;
+  overflow: hidden;
+  padding: 16px 0;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.gh-track {
+  display: flex;
+  gap: 18px;
+  width: max-content;
+  animation: ghScroll var(--dur, 60s) linear infinite;
+}
+.gh-reverse .gh-track {
+  animation-direction: reverse;
+}
+.gh-row:hover .gh-track {
+  animation-play-state: paused;
+}
+@keyframes ghScroll {
+  to {
+    transform: translateX(calc(-50% - 9px));
+  }
+}
+.gh-card {
+  position: relative;
+  width: 260px;
+  height: 150px;
+  flex-shrink: 0;
+  padding: 18px 20px;
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.015));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s;
+  overflow: hidden;
+}
+.gh-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(200px circle at var(--gx, 50%) var(--gy, 50%), rgba(167, 139, 250, 0.22), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.gh-card:hover {
+  border-color: rgba(94, 234, 212, 0.45);
+  color: inherit;
+}
+.gh-card:hover::after {
+  opacity: 1;
+}
+.gh-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 20px;
+}
+.gh-live,
+.gh-src {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.gh-live {
+  background: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+}
+.gh-src {
+  background: rgba(148, 163, 184, 0.15);
+  color: #cbd5e1;
+}
+.gh-card h4 {
+  margin: 14px 0 0;
+  font-size: 20px;
+  text-transform: capitalize;
+  line-height: 1.15;
+}
+.gh-card-bottom {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #94a3b8;
+  font-size: 13px;
+}
+.gh-lang {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.gh-lang i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gh-track {
+    animation: none;
+  }
+  .gh-row {
+    overflow-x: auto;
+  }
+}

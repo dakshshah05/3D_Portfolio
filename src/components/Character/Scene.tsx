@@ -11,6 +11,7 @@ import {
   handleTouchMove,
 } from "./utils/mouseUtils";
 import setAnimations from "./utils/animationUtils";
+import { addHairFringe } from "./utils/hair";
 import { setProgress } from "../Loading";
 
 const Scene = () => {
@@ -70,6 +71,7 @@ const Scene = () => {
           let character = gltf.scene;
           setChar(character);
           scene.add(character);
+          addHairFringe(character);
           headBone = character.getObjectByName("spine006") || null;
           screenLight = character.getObjectByName("screenlight") || null;
           progress.loaded().then(() => {

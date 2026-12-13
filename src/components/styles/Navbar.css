@@ -81,3 +81,8 @@
     font-size: 18px;
   }
 }
+
+/* leave room for the fullscreen-menu button */
+.header ul {
+  margin-right: 72px;
+}

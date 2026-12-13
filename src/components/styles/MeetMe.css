@@ -1,0 +1,430 @@
+.meetme {
+  position: relative;
+  width: var(--cWidth);
+  max-width: 1300px;
+  margin: 120px auto 60px;
+  z-index: 2;
+}
+.mm-head {
+  overflow: hidden;
+  margin-bottom: 40px;
+}
+.mm-kicker {
+  font-family: "JetBrains Mono", monospace;
+  color: var(--accentColor);
+  letter-spacing: 1px;
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+.mm-head-big {
+  font-size: clamp(44px, 8vw, 120px);
+  line-height: 0.95;
+  margin: 0;
+  font-weight: 600;
+  white-space: nowrap;
+  letter-spacing: -2px;
+}
+.mm-head-big em {
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--accentColor);
+}
+.mm-head-big span {
+  background: linear-gradient(90deg, #5eead4, #a78bfa, #f472b6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.mm-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(150px, auto);
+  gap: 18px;
+  grid-template-areas:
+    "p p bio bio"
+    "p p now paper"
+    "stats stats edu paper"
+    "radar radar langs langs"
+    "loc chips chips cta";
+  perspective: 1400px;
+}
+.mm-cell {
+  position: relative;
+  border-radius: 28px;
+  padding: 26px;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s, border-color 0.35s;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.mm-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 12px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+.mm-cell h3 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  line-height: 1.15;
+}
+.mm-sub {
+  margin: 0;
+  color: var(--accentColor);
+  font-size: 14px;
+}
+.mm-small {
+  margin: 12px 0 0;
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ---------- surface styles ---------- */
+.glass {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 20px 60px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+/* liquid-glass spotlight that follows the cursor */
+.glass[data-spot]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(94, 234, 212, 0.14), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.glass[data-spot]:hover::before {
+  opacity: 1;
+}
+.glass:hover {
+  border-color: rgba(94, 234, 212, 0.35);
+}
+.clay {
+  background: linear-gradient(145deg, #1f2a44, #141c30);
+  border-radius: 34px;
+  box-shadow:
+    14px 14px 30px rgba(0, 0, 0, 0.45),
+    -8px -8px 22px rgba(80, 110, 170, 0.12),
+    inset 4px 4px 10px rgba(255, 255, 255, 0.08),
+    inset -6px -6px 14px rgba(0, 0, 0, 0.35);
+}
+.clay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(240px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.12), transparent 60%);
+  pointer-events: none;
+}
+.neo {
+  background: #0d1322;
+  box-shadow: 10px 10px 24px #060a12, -10px -10px 24px #141d32;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+.brutal {
+  background: var(--accentColor);
+  color: #04110f;
+  border: 3px solid #04110f;
+  box-shadow: 8px 8px 0 #a78bfa;
+  border-radius: 18px;
+}
+
+/* ---------- cells ---------- */
+.mm-portrait {
+  grid-area: p;
+  padding: 0;
+  min-height: 560px;
+}
+.mm-badge {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(10, 14, 23, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+}
+.mm-live {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+  animation: mmPulse 1.8s infinite;
+}
+@keyframes mmPulse {
+  70% {
+    box-shadow: 0 0 0 10px rgba(34, 197, 94, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
+}
+.mm-bio {
+  grid-area: bio;
+}
+.mm-flow {
+  font-size: clamp(20px, 2vw, 28px);
+  line-height: 1.35;
+  margin: 0;
+  font-weight: 500;
+}
+.mm-now {
+  grid-area: now;
+}
+.mm-edu {
+  grid-area: edu;
+}
+.mm-paper {
+  grid-area: paper;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 26px);
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+}
+.polaroid {
+  background: #f8f5ef;
+  padding: 10px 10px 44px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+  transform: rotate(-4deg);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: relative;
+  max-width: 100%;
+}
+.polaroid img {
+  display: block;
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  filter: contrast(1.05) saturate(1.05);
+}
+.mm-paper:hover .polaroid {
+  transform: rotate(2deg) scale(1.04);
+}
+.polaroid-cap {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: "Caveat", cursive;
+  font-size: 24px;
+  color: #1f2937;
+}
+.tape {
+  position: absolute;
+  width: 90px;
+  height: 26px;
+  background: rgba(253, 230, 138, 0.65);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+.tape-a {
+  top: -12px;
+  left: 50%;
+  margin-left: -45px;
+  transform: rotate(-4deg);
+}
+.tape-b {
+  bottom: -8px;
+  right: -22px;
+  width: 60px;
+  transform: rotate(-38deg);
+}
+.mm-stats {
+  grid-area: stats;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  align-items: center;
+}
+.mm-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.mm-stat-num {
+  font-size: clamp(36px, 4vw, 58px);
+  font-weight: 700;
+  line-height: 1;
+  background: linear-gradient(180deg, #fff, #5eead4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.mm-stat-label {
+  color: #94a3b8;
+  font-size: 13px;
+  margin-top: 6px;
+}
+.mm-loc {
+  grid-area: loc;
+}
+.mm-clock {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 26px;
+  color: #fff;
+}
+.mm-radar-dot {
+  position: absolute;
+  right: -40px;
+  bottom: -40px;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 1px solid rgba(94, 234, 212, 0.25);
+  background: conic-gradient(from 0deg, rgba(94, 234, 212, 0.35), transparent 25%);
+  animation: mmSpin 4s linear infinite;
+}
+@keyframes mmSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.mm-radar {
+  grid-area: radar;
+}
+.mm-langs {
+  grid-area: langs;
+}
+.mm-chart {
+  position: relative;
+  height: 260px;
+}
+.mm-chips {
+  grid-area: chips;
+}
+.mm-chip-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.mm-chip {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 14px;
+  transition: background 0.3s, color 0.3s, transform 0.3s;
+}
+.tt-anchor:hover .mm-chip,
+.tt-anchor:focus .mm-chip {
+  background: var(--accentColor);
+  color: #04110f;
+  transform: translateY(-3px);
+}
+.tt-anchor {
+  outline: none;
+}
+.mm-cta {
+  grid-area: cta;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.mm-cta:hover {
+  color: #04110f;
+  box-shadow: 3px 3px 0 #a78bfa;
+}
+.mm-cta svg {
+  font-size: 40px;
+  flex-shrink: 0;
+}
+
+/* Popper tooltip */
+.tt {
+  position: absolute;
+  z-index: 50;
+  max-width: 240px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #e2e8f0;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(94, 234, 212, 0.35);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s, visibility 0.2s;
+  pointer-events: none;
+}
+.tt-open {
+  opacity: 1;
+  visibility: visible;
+}
+.tt-arrow,
+.tt-arrow::before {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: inherit;
+}
+.tt-arrow {
+  visibility: hidden;
+}
+.tt-arrow::before {
+  visibility: visible;
+  content: "";
+  transform: rotate(45deg);
+}
+.tt[data-popper-placement^="top"] > .tt-arrow {
+  bottom: -4px;
+}
+.tt[data-popper-placement^="bottom"] > .tt-arrow {
+  top: -4px;
+}
+
+@media (max-width: 1024px) {
+  .mm-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-areas:
+      "p p"
+      "bio bio"
+      "now paper"
+      "edu paper"
+      "stats stats"
+      "radar radar"
+      "langs langs"
+      "loc loc"
+      "chips chips"
+      "cta cta";
+  }
+  .mm-portrait {
+    min-height: 480px;
+  }
+}
+@media (max-width: 600px) {
+  .mm-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas: "p" "bio" "now" "paper" "edu" "stats" "radar" "langs" "loc" "chips" "cta";
+  }
+  .mm-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .mm-head-big {
+    white-space: normal;
+  }
+}

@@ -3,7 +3,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { MdArrowOutward, MdLocationOn, MdSchool, MdBolt } from "react-icons/md";
-import HoloPortrait from "./HoloPortrait";
 import Tooltip from "./Tooltip";
 import { SkillRadar, LanguageDonut } from "./Charts";
 import { profile, skills } from "../data/profile";
@@ -133,18 +132,11 @@ const MeetMe = () => {
       <div className="mm-head">
         <p className="mm-kicker">// the person behind the pixels</p>
         <h2 className="mm-head-big">
-          Meet <em>Daksh</em> — in <span>3D</span>
+          Meet <em>Daksh</em> — <span>up close</span>
         </h2>
       </div>
 
       <div className="mm-grid">
-        <div className="mm-cell mm-portrait glass" data-spot>
-          <span className="mm-badge">
-            <span className="mm-live" /> Live 3D · built from my photo · move your cursor
-          </span>
-          <HoloPortrait />
-        </div>
-
         <div className="mm-cell mm-bio glass" data-spot>
           <p className="mm-label">About</p>
           <p className="mm-flow">{profile.summary}</p>

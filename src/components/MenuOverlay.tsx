@@ -5,8 +5,8 @@ import { profile } from "../data/profile";
 import "./styles/MenuOverlay.css";
 
 const links = [
-  { label: "About", href: "#about", img: "/images/me/portrait.webp" },
-  { label: "Meet me in 3D", href: "#meet", img: "/images/me/casual.webp" },
+  { label: "About", href: "#about", img: "/images/know_about_india.png" },
+  { label: "Meet me", href: "#meet", img: "/images/me/casual.webp" },
   { label: "Projects", href: "#work", img: "/images/goldenhour.webp" },
   { label: "Wins", href: "#achievements", img: "/images/owasp_ai.webp" },
   { label: "Dome", href: "#gallery", img: "/images/search_agent.webp" },

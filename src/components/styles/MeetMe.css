@@ -43,8 +43,7 @@
   grid-auto-rows: minmax(150px, auto);
   gap: 18px;
   grid-template-areas:
-    "p p bio bio"
-    "p p now paper"
+    "bio bio now paper"
     "stats stats edu paper"
     "radar radar langs langs"
     "loc chips chips cta";
@@ -140,42 +139,6 @@
 }
 
 /* ---------- cells ---------- */
-.mm-portrait {
-  grid-area: p;
-  padding: 0;
-  min-height: 560px;
-}
-.mm-badge {
-  position: absolute;
-  top: 18px;
-  left: 18px;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  padding: 7px 12px;
-  border-radius: 999px;
-  background: rgba(10, 14, 23, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(10px);
-}
-.mm-live {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
-  animation: mmPulse 1.8s infinite;
-}
-@keyframes mmPulse {
-  70% {
-    box-shadow: 0 0 0 10px rgba(34, 197, 94, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
-  }
-}
 .mm-bio {
   grid-area: bio;
 }
@@ -401,7 +364,6 @@
   .mm-grid {
     grid-template-columns: repeat(2, 1fr);
     grid-template-areas:
-      "p p"
       "bio bio"
       "now paper"
       "edu paper"
@@ -412,14 +374,11 @@
       "chips chips"
       "cta cta";
   }
-  .mm-portrait {
-    min-height: 480px;
   }
-}
 @media (max-width: 600px) {
   .mm-grid {
     grid-template-columns: 1fr;
-    grid-template-areas: "p" "bio" "now" "paper" "edu" "stats" "radar" "langs" "loc" "chips" "cta";
+    grid-template-areas: "bio" "now" "paper" "edu" "stats" "radar" "langs" "loc" "chips" "cta";
   }
   .mm-stats {
     grid-template-columns: repeat(2, 1fr);

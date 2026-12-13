@@ -54,7 +54,7 @@ const MainContainer = ({ children }: PropsWithChildren) => {
             <WhatIDo />
             <div className="marquee-divider">
               <Marquee speed={65} gradient={false} direction="left">
-                <span className="marquee-text">AI &amp; MACHINE LEARNING • LLM SECURITY • FULL-STACK DEVELOPMENT • GROWTH @ PLANIGO • COMPUTER VISION • ALGORITHMS • PYTHON • REACT • TYPESCRIPT • FASTAPI • &nbsp;</span>
+                <span className="marquee-text">AI &amp; MACHINE LEARNING • LLM SECURITY • FULL-STACK DEVELOPMENT • SOFTWARE &amp; ML @ ALCATEL-LUCENT ENTERPRISE • GROWTH @ PLANIGO • COMPUTER VISION • ALGORITHMS • PYTHON • REACT • TYPESCRIPT • FASTAPI • &nbsp;</span>
               </Marquee>
             </div>
             <Career />

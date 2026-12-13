@@ -146,10 +146,10 @@ const MeetMe = () => {
           <p className="mm-label">
             <MdBolt /> Right now
           </p>
-          <h3>Head of Growth &amp; Operations</h3>
-          <p className="mm-sub">Planigo · Bengaluru · since Aug 2025</p>
+          <h3>Software Developer &amp; ML Engineer</h3>
+          <p className="mm-sub">Alcatel-Lucent Enterprise · Dec 2026 – Mar 2027</p>
           <p className="mm-small">
-            Growth with AI, automation and analytics — acquisition, retention and monetization.
+            Building software and ML features for enterprise networking and communications.
           </p>
         </div>
 

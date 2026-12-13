@@ -15,10 +15,26 @@ const Career = () => {
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
+                <h4>Software Developer &amp; ML Engineer</h4>
+                <h5>Alcatel-Lucent Enterprise</h5>
+              </div>
+              <h3>NOW</h3>
+            </div>
+            <p>
+              Dec 2026 – Mar 2027. Building software and machine-learning features for enterprise
+              networking and communication products. Working with Python and modern ML tooling on
+              data pipelines, model training and evaluation, and shipping models as production-ready
+              services and APIs. Collaborating with engineering teams through code reviews, testing
+              and agile sprints.
+            </p>
+          </div>
+          <div className="career-info-box">
+            <div className="career-info-in">
+              <div className="career-role">
                 <h4>Head of Growth &amp; Operations</h4>
                 <h5>Planigo · Bengaluru</h5>
               </div>
-              <h3>NOW</h3>
+              <h3>2025</h3>
             </div>
             <p>
               Aug 2025 – Present. Leading tech-driven growth initiatives using AI, automation,

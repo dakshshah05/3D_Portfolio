@@ -1,7 +1,7 @@
 // Single source of truth for profile content (from resume / LinkedIn and GitHub).
 export const profile = {
   name: "Daksh Kumar Shah",
-  role: "Head of Growth & Operations @ Planigo",
+  role: "Software Developer & ML Engineer @ Alcatel-Lucent Enterprise",
   location: "Bengaluru, India",
   email: "dakshshah215@gmail.com",
   phone: "+91 7665424588",

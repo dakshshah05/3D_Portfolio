@@ -1,0 +1,41 @@
+.tech-chips {
+  position: relative;
+  width: min(1100px, 92%);
+  margin: 140px auto 0; /* clears the stack section's -100px bottom margin */
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  z-index: 2;
+  pointer-events: none;
+}
+.tech-chips li {
+  pointer-events: auto;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: rgba(238, 242, 247, 0.82);
+  background: rgba(10, 14, 23, 0.55);
+  border: 1px solid rgba(238, 242, 247, 0.12);
+  transition: color 0.25s, border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+.tech-chips li:hover {
+  color: #0a0e17;
+  background: var(--accentColor);
+  border-color: var(--accentColor);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(94, 234, 212, 0.35);
+}
+@media (max-width: 900px) {
+  .tech-chips {
+    gap: 6px;
+  }
+  .tech-chips li {
+    font-size: 10px;
+    padding: 5px 10px;
+  }
+}

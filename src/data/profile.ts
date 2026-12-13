@@ -75,6 +75,8 @@ export const stack = [
   "Python", "JavaScript", "TypeScript", "React", "Node.js", "Express", "FastAPI",
   "OpenCV", "Supabase", "Firebase", "MongoDB", "MySQL", "Django", "Java", "C++",
   "Tailwind", "Three.js", "GSAP", "Vercel", "Git",
+  // from the skill notes above and the original stack logos
+  "Next.js", "NLP", "GenAI", "Firestore", "Render", "Cloudinary",
 ];
 
 // Fallback when the GitHub API is rate-limited or offline.

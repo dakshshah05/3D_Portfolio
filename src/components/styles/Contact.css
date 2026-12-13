@@ -4,7 +4,19 @@
   margin-top: 100px;
   position: relative;
   z-index: 2;
-  background-color: var(--backgroundColor);
+  /* transparent so the living background flows behind it; a soft scrim
+     keeps the text readable without a hard-edged box */
+  background: transparent;
+  padding-top: 60px;
+  border-top: 1px solid rgba(238, 242, 247, 0.08);
+}
+.contact-section::before {
+  content: "";
+  position: absolute;
+  inset: -120px -50vw 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgba(5, 8, 16, 0.55) 140px, rgba(5, 8, 16, 0.7));
 }
 
 .contact-section h3 {

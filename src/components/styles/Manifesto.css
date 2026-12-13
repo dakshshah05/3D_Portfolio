@@ -92,7 +92,7 @@
 /* ---------- cinematic outro ---------- */
 .outro {
   position: relative;
-  height: 100vh;
+  padding: 22vh 0 10vh;
   display: flex;
   align-items: center;
   justify-content: center;

@@ -111,7 +111,7 @@ const AuroraField = () => {
     const uRes = u("uRes"), uTime = u("uTime"), uMouse = u("uMouse"), uScroll = u("uScroll"), uVel = u("uVel");
 
     // half resolution is plenty for a soft field and keeps scrolling smooth
-    const scale = window.innerWidth < 900 ? 0.35 : 0.5;
+    const scale = window.innerWidth < 900 ? 0.3 : 0.4;
     const resize = () => {
       canvas.width = Math.max(1, Math.floor(window.innerWidth * scale));
       canvas.height = Math.max(1, Math.floor(window.innerHeight * scale));
@@ -134,8 +134,13 @@ const AuroraField = () => {
     let running = true;
     const start = performance.now();
 
-    const frame = () => {
+    // the field moves slowly, so ~30fps looks identical and halves GPU work
+    let last = 0;
+    const frame = (now = performance.now()) => {
       if (!running) return;
+      raf = requestAnimationFrame(frame);
+      if (now - last < 32) return;
+      last = now;
       const t = reduced ? 0 : (performance.now() - start) / 1000;
       mouse.x += (mouse.tx - mouse.x) * 0.06;
       mouse.y += (mouse.ty - mouse.y) * 0.06;
@@ -148,7 +153,6 @@ const AuroraField = () => {
       gl.uniform1f(uScroll, max > 0 ? Math.min(top / max, 1) : 0);
       gl.uniform1f(uVel, vel);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
 

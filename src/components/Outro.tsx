@@ -6,8 +6,9 @@ import "./styles/Manifesto.css";
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * Cinematic outro before Contact: the lines rise in, then the whole statement
- * pushes toward the camera and dissolves as the page moves on.
+ * Closing statement before Contact. The lines rise in from a mask and the
+ * block drifts slightly with scroll; it never pins or fades out, so the page
+ * doesn't go empty here.
  */
 const Outro = () => {
   const root = useRef<HTMLElement>(null);
@@ -25,33 +26,24 @@ const Outro = () => {
           stagger: 0.12,
           duration: 1.2,
           ease: "expo.out",
-          scrollTrigger: { trigger: el, start: "top 65%" },
+          scrollTrigger: { trigger: el, start: "top 75%" },
         },
       );
-      // hold the line crisp for the first part of the pin, then push through it
-      gsap
-        .timeline({
-          scrollTrigger: {
-            trigger: el,
-            start: "top top",
-            end: "+=120%",
-            scrub: 0.5,
-            pin: true,
-          },
-        })
-        .to({}, { duration: 0.45 })
-        .fromTo(
-          ".outro-stage",
-          { scale: 1, opacity: 1, filter: "blur(0px)" },
-          { scale: 2.4, opacity: 0, filter: "blur(10px)", ease: "power2.in", duration: 0.55 },
-        );
+      gsap.fromTo(
+        ".outro-stage",
+        { scale: 0.92, yPercent: 12 },
+        {
+          scale: 1,
+          yPercent: -6,
+          ease: "none",
+          scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.6 },
+        },
+      );
     }, el);
     return () => ctx.revert();
   }, []);
 
   return (
-    // stable wrapper: GSAP pinning inserts a pin-spacer around the section,
-    // which must stay inside a node React owns
     <div className="outro-wrap">
       <section className="outro" ref={root}>
         <div className="outro-stage">

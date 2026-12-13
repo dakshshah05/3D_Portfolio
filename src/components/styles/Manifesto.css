@@ -1,0 +1,148 @@
+.manifesto {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.mf-orb {
+  position: absolute;
+  width: 46vmin;
+  height: 46vmin;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(94, 234, 212, 0.35), rgba(167, 139, 250, 0.18) 45%, transparent 70%);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.mf-inner {
+  position: relative;
+  width: var(--cWidth);
+  max-width: 1300px;
+}
+
+.mf-kicker {
+  overflow: hidden;
+  margin: 0 0 3vh;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accentColor);
+}
+.mf-kicker span {
+  display: inline-block;
+}
+
+.mf-text {
+  margin: 0;
+  font-family: "Geist", sans-serif;
+  font-weight: 500;
+  font-size: clamp(30px, 5.2vw, 84px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: #eef2f7;
+}
+
+.mf-word {
+  display: inline-block;
+  white-space: pre;
+  will-change: opacity, transform;
+}
+
+.mf-accent {
+  font-family: "Instrument Serif", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  background: linear-gradient(100deg, #5eead4, #a78bfa 55%, #f472b6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.06em;
+}
+.mf-punct {
+  color: #eef2f7;
+  font-family: "Geist", sans-serif;
+  font-style: normal;
+}
+
+.mf-foot {
+  margin-top: 5vh;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(238, 242, 247, 0.55);
+}
+.mf-line {
+  flex: 0 0 120px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accentColor), transparent);
+  transform-origin: left;
+}
+
+/* ---------- cinematic outro ---------- */
+.outro {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  z-index: 1;
+}
+.outro-stage {
+  text-align: center;
+  will-change: transform;
+}
+.outro-small {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accentColor);
+  margin: 0 0 2vh;
+}
+.outro-big {
+  margin: 0;
+  font-family: "Geist", sans-serif;
+  font-weight: 600;
+  font-size: clamp(54px, 11vw, 200px);
+  line-height: 0.88;
+  letter-spacing: -0.06em;
+  color: #eef2f7;
+}
+.outro-big em {
+  display: block;
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  background: linear-gradient(100deg, #5eead4, #a78bfa 50%, #f472b6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding: 0 0.08em 0.06em;
+}
+.outro-row {
+  display: block;
+  overflow: hidden;
+}
+.outro-row > span {
+  display: inline-block;
+}
+
+@media (max-width: 900px) {
+  .manifesto,
+  .outro {
+    height: auto;
+    padding: 18vh 0;
+  }
+}

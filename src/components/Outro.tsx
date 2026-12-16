@@ -50,11 +50,11 @@ const Outro = () => {
           <p className="outro-small">( next chapter )</p>
           <h2 className="outro-big">
             <span className="outro-row">
-              <span>Let's build</span>
+              <span>Got an idea?</span>
             </span>
             <span className="outro-row">
               <span>
-                <em>what's next.</em>
+                <em>Let's build it.</em>
               </span>
             </span>
           </h2>

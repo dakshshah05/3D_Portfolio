@@ -215,7 +215,6 @@ const DomeGallery = () => {
             </button>
           ))}
         </div>
-        <div className="dome-vignette" />
       </div>
 
       {open &&

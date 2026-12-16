@@ -28,6 +28,8 @@
   position: relative;
   height: 620px;
   perspective: 620px;
+  /* fade the edges to nothing so the world behind shows through */
+  mask-image: radial-gradient(ellipse 62% 60% at center, #000 55%, transparent 100%);
   perspective-origin: 50% 50%;
   overflow: hidden;
   cursor: grab;
@@ -76,14 +78,6 @@
 }
 .dome-tile:focus-visible {
   outline: 3px solid var(--accentColor);
-}
-.dome-vignette {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse at center, transparent 45%, var(--backgroundColor) 92%),
-    linear-gradient(180deg, var(--backgroundColor), transparent 18%, transparent 82%, var(--backgroundColor));
 }
 .dome-zoom {
   position: fixed;

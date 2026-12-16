@@ -15,13 +15,34 @@ const Manifesto = () => {
   useEffect(() => {
     const el = root.current;
     if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const inner = el.querySelector<HTMLElement>(".mf-inner")!;
+    const eye = el.querySelector<HTMLElement>(".mf-eye")!;
+    // centre of the letter we fly through, relative to .mf-inner, ignoring transforms
+    const eyeAt = () => {
+      let x = eye.offsetWidth / 2;
+      let y = eye.offsetHeight * 0.6; // the bowl of an "o" sits below the line box centre
+      let n: HTMLElement | null = eye;
+      while (n && n !== inner) {
+        x += n.offsetLeft;
+        y += n.offsetTop;
+        n = n.offsetParent as HTMLElement | null;
+      }
+      return { x, y };
+    };
+    const aim = () => {
+      const { x, y } = eyeAt();
+      inner.style.transformOrigin = `${x}px ${y}px`;
+    };
     const words = el.querySelectorAll<HTMLElement>(".mf-word");
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: el,
           start: "top top",
-          end: "+=160%",
+          end: "+=320%",
+          invalidateOnRefresh: true,
+          onRefresh: aim,
           scrub: 0.6,
           pin: true,
         },
@@ -52,9 +73,25 @@ const Manifesto = () => {
         )
         .to(
           ".mf-orb",
-          { scale: 1.6, opacity: 0.9, ease: "none", duration: 2 },
+          { scale: 1.6, opacity: 0.8, ease: "none", duration: 2 },
           0,
-        );
+        )
+        // the camera lines up with the "o" in "code" and flies through it
+        .set(words, { filter: "none" }, 3)
+        .to(".mf-kicker, .mf-foot", { opacity: 0, duration: 0.4 }, 3)
+        .to(
+          inner,
+          {
+            x: () => el.offsetWidth / 2 - inner.offsetLeft - eyeAt().x,
+            y: () => el.offsetHeight / 2 - inner.offsetTop - eyeAt().y,
+            duration: 1.1,
+            ease: "power2.inOut",
+          },
+          3,
+        )
+        .to(inner, { scale: 110, duration: 2.4, ease: "expo.in" }, 3)
+        .to(".mf-orb", { opacity: 0, duration: 1.4 }, 3)
+        .to(inner, { opacity: 0, duration: 0.25, ease: "none" }, 5.15);
     }, el);
     return () => ctx.revert();
   }, []);
@@ -69,13 +106,13 @@ const Manifesto = () => {
           <p className="mf-kicker">
             <span>( manifesto — 01 )</span>
           </p>
-          <h2 className="mf-text">
+          <h2 className="mf-text" aria-label={STATEMENT.replace(/\*/g, "")}>
             {STATEMENT.split(" ").map((w, i) => {
               // "*alive*," -> accent "alive" + plain ","
               const m = w.match(/^\*(.+)\*(.*)$/);
               return (
                 <span key={i} className={`mf-word${m ? " mf-accent" : ""}`}>
-                  {m ? m[1] : w}
+                  {m ? m[1] : w === "code" ? <>c<span className="mf-eye">o</span>de</> : w}
                   {m && m[2] && <span className="mf-punct">{m[2]}</span>}{" "}
                 </span>
               );

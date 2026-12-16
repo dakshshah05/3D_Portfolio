@@ -1,0 +1,148 @@
+.journey {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  animation: journeyIn 2.4s ease 1.2s forwards;
+}
+@keyframes journeyIn {
+  to { opacity: 1; }
+}
+
+/* ---------- sections in depth ---------- */
+.depth {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- route rail ---------- */
+.route {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 98;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  pointer-events: none;
+  transition: opacity 0.5s, visibility 0.5s;
+}
+.route button {
+  pointer-events: auto;
+  position: relative;
+  padding: 11px 0;
+  border: 0;
+  background: none;
+  color: #eef2f7;
+  font: 500 13px/1 "Geist", sans-serif;
+  cursor: pointer;
+}
+.route span {
+  position: absolute;
+  right: 46px;
+  top: 50%;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(8px, -50%);
+  transition: opacity 0.25s, transform 0.25s;
+  text-shadow: 0 0 12px #050810;
+  pointer-events: none;
+}
+.route.at-start {
+  opacity: 0;
+  visibility: hidden;
+}
+.route i {
+  display: block;
+  width: 14px;
+  height: 2px;
+  margin-left: auto;
+  border-radius: 2px;
+  background: rgba(238, 242, 247, 0.4);
+  transition: width 0.35s, background 0.35s;
+}
+.route .is-here i {
+  width: 34px;
+  background: var(--accentColor);
+}
+/* name the place on arrival, then get out of the way of the text */
+.route .is-here span {
+  animation: routeName 2.4s ease;
+}
+@keyframes routeName {
+  15%, 75% { opacity: 1; transform: translate(0, -50%); }
+}
+.route button:hover span,
+.route button:focus-visible span {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+.route button:focus-visible {
+  outline: 2px solid var(--accentColor);
+  outline-offset: 4px;
+}
+@media (max-width: 1024px) {
+  .route { display: none; }
+}
+
+/* ---------- project fly-through ---------- */
+.dive-wrap {
+  position: relative;
+  z-index: 1;
+  margin-bottom: -45vh; /* projects arrive while the last screen dissolves */
+  pointer-events: none;
+}
+.dive {
+  height: 100vh;
+  overflow: hidden;
+}
+.dive-stage {
+  position: absolute;
+  inset: 0;
+  perspective: 1000px;
+}
+.dive-shot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 34vw;
+  margin: 0;
+  visibility: hidden;
+}
+.dive-shot img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px rgba(238, 242, 247, 0.16), 0 30px 80px rgba(2, 4, 10, 0.7);
+}
+.dive-shot figcaption {
+  margin-top: 12px;
+  font: 500 clamp(14px, 1.3vw, 20px)/1.2 "Geist", sans-serif;
+  color: #eef2f7;
+}
+.dive-title {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  margin: 0;
+  text-align: center;
+  font-weight: 600;
+  font-size: clamp(38px, 7vw, 120px);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  color: #eef2f7;
+}
+@media (max-width: 900px) {
+  .dive-shot { width: 58vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dive-wrap { display: none; }
+}

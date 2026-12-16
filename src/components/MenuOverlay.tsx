@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { smoother } from "./Navbar";
+import { flyTo } from "./journey/stations";
 import { profile } from "../data/profile";
 import "./styles/MenuOverlay.css";
 
@@ -55,10 +56,7 @@ const MenuOverlay = () => {
 
   const go = (href: string) => {
     setOpen(false);
-    setTimeout(() => {
-      if (smoother) smoother.scrollTo(href, true, "top top");
-      else document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
-    }, 500);
+    setTimeout(() => flyTo(href), 500);
   };
 
   const onMove = (e: React.MouseEvent) => {

@@ -114,8 +114,8 @@ const MeetMe = () => {
         scrollTrigger: { trigger: ".mm-grid", start: "top 80%" },
       });
       // Parallax on the headline
-      gsap.to(".mm-head-big", {
-        xPercent: -12,
+      gsap.fromTo(".mm-head-big", { xPercent: 8 }, {
+        xPercent: 0,
         ease: "none",
         scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: true },
       });

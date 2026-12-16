@@ -14,7 +14,11 @@ import MeetMe from "./MeetMe";
 import Achievements from "./Achievements";
 import MenuOverlay from "./MenuOverlay";
 import ScrollProgress from "./ScrollProgress";
-import AuroraField from "./AuroraField";
+import Journey from "./journey/Journey";
+import JourneyNav from "./journey/JourneyNav";
+import { WHOLE_PAGE } from "./journey/stations";
+import Depth from "./journey/Depth";
+import ProjectDive from "./journey/ProjectDive";
 import Manifesto from "./Manifesto";
 import Outro from "./Outro";
 import { gsap } from "gsap";
@@ -49,6 +53,8 @@ const MainContainer = ({ children }: PropsWithChildren) => {
     const targets = gsap.utils.toArray<HTMLElement>(".marquee-divider, [data-skew]");
     const setters = targets.map((t) => gsap.quickTo(t, "skewY", { duration: 0.5, ease: "power3" }));
     const st = ScrollTrigger.create({
+      start: 0,
+      end: WHOLE_PAGE,
       onUpdate: (self) => {
         const skew = gsap.utils.clamp(-6, 6, self.getVelocity() / -400);
         setters.forEach((set) => set(skew));
@@ -59,13 +65,14 @@ const MainContainer = ({ children }: PropsWithChildren) => {
 
   return (
     <div className="container-main">
-      <AuroraField />
+      <Journey />
       <ScrollProgress />
       <div className="grain" aria-hidden />
       <Cursor />
       <Navbar />
       <MenuOverlay />
       <SocialIcons />
+      <JourneyNav />
       {isDesktopView && children}
       <div id="smooth-wrapper">
         <div id="smooth-content">
@@ -79,17 +86,30 @@ const MainContainer = ({ children }: PropsWithChildren) => {
                 <span className="marquee-text">AI &amp; MACHINE LEARNING • LLM SECURITY • FULL-STACK DEVELOPMENT • SOFTWARE &amp; ML @ ALCATEL-LUCENT ENTERPRISE • GROWTH @ PLANIGO • COMPUTER VISION • ALGORITHMS • PYTHON • REACT • TYPESCRIPT • FASTAPI • &nbsp;</span>
               </Marquee>
             </div>
-            <Career />
-            <MeetMe />
+            <Depth>
+              <Career />
+            </Depth>
+            <Depth>
+              <MeetMe />
+            </Depth>
             <Achievements />
-            <Work />
+            <ProjectDive />
+            <Depth>
+              <Work />
+            </Depth>
             <Suspense fallback={null}>
-              <DomeGallery />
-              <GitHubCarousel />
+              <Depth>
+                <DomeGallery />
+              </Depth>
+              <Depth>
+                <GitHubCarousel />
+              </Depth>
             </Suspense>
             {isDesktopView && (
               <Suspense fallback={<div>Loading....</div>}>
-                <TechStack />
+                <Depth>
+                  <TechStack />
+                </Depth>
               </Suspense>
             )}
             <Outro />

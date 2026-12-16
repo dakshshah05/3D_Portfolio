@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { pageProgress, WHOLE_PAGE } from "./journey/stations";
 
 /** Gradient bar at the top of the viewport that tracks page progress. */
 const ScrollProgress = () => {
@@ -7,9 +8,9 @@ const ScrollProgress = () => {
   useEffect(() => {
     const st = ScrollTrigger.create({
       start: 0,
-      end: "max",
-      onUpdate: (self) => {
-        if (bar.current) bar.current.style.transform = `scaleX(${self.progress})`;
+      end: WHOLE_PAGE,
+      onUpdate: () => {
+        if (bar.current) bar.current.style.transform = `scaleX(${pageProgress()})`;
       },
     });
     return () => st.kill();

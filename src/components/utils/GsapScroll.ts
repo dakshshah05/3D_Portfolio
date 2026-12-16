@@ -1,6 +1,16 @@
 import * as THREE from "three";
 import gsap from "gsap";
 
+const owned: gsap.core.Timeline[] = [];
+
+/** Undo and remove the timelines created below, ready to rebuild on resize. */
+export function clearTimelines() {
+  owned.splice(0).forEach((tl) => {
+    tl.scrollTrigger?.kill();
+    tl.revert();
+  });
+}
+
 export function setCharTimeline(
   character: THREE.Object3D<THREE.Object3DEventMap> | null,
   camera: THREE.PerspectiveCamera
@@ -36,6 +46,7 @@ export function setCharTimeline(
       invalidateOnRefresh: true,
     },
   });
+  owned.push(tl1, tl2, tl3);
   let screenLight: any, monitor: any;
   character?.children.forEach((object: any) => {
     if (object.name === "Plane004") {
@@ -127,6 +138,7 @@ export function setCharTimeline(
           end: "bottom top",
         },
       });
+      owned.push(tM2);
       tM2.to(".what-box-in", { display: "flex", duration: 0.1, delay: 0 }, 0);
     }
   }
@@ -142,6 +154,7 @@ export function setAllTimeline() {
       invalidateOnRefresh: true,
     },
   });
+  owned.push(careerTimeline);
   careerTimeline
     .fromTo(
       ".career-timeline",

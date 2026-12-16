@@ -2,7 +2,6 @@
 .work-section {
   position: relative;
   z-index: 1;
-  background-color: var(--backgroundColor);
   padding: 80px 0;
 }
 

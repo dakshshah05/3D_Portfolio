@@ -75,6 +75,7 @@ export default function setSplitText() {
       }
     );
   });
-
-  ScrollTrigger.addEventListener("refresh", () => setSplitText());
 }
+
+// once: registering this inside the function doubled the listeners on every refresh
+ScrollTrigger.addEventListener("refresh", setSplitText);

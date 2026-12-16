@@ -20,7 +20,7 @@ const projects: Project[] = [
     category: "Interactive Geographic & Cultural Platform",
     tools: "JavaScript, Node.js, APIs, JSON, Git",
     image: "/images/know_about_india.png",
-    link: "https://knowaboutindia-gamma.vercel.app/",
+    link: "https://knowaboutindia.vercel.app/",
     content: (
       <div className="project-detail-content">
         <p className="project-desc">

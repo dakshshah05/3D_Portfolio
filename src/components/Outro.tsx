@@ -31,9 +31,8 @@ const Outro = () => {
       );
       gsap.fromTo(
         ".outro-stage",
-        { scale: 0.92, yPercent: 12 },
+        { yPercent: 12 },
         {
-          scale: 1,
           yPercent: -6,
           ease: "none",
           scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.6 },
@@ -44,10 +43,9 @@ const Outro = () => {
   }, []);
 
   return (
-    <div className="outro-wrap">
+    <div className="outro-wrap" data-island="contact">
       <section className="outro" ref={root}>
         <div className="outro-stage">
-          <p className="outro-small">( next chapter )</p>
           <h2 className="outro-big">
             <span className="outro-row">
               <span>Got an idea?</span>

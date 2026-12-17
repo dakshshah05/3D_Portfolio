@@ -89,60 +89,36 @@
   .route { display: none; }
 }
 
-/* ---------- project fly-through ---------- */
-.dive-wrap {
+/* ---------- arriving at an island ---------- */
+.arrival {
   position: relative;
   z-index: 1;
-  margin-bottom: -45vh; /* projects arrive while the last screen dissolves */
+  height: 125vh;
   pointer-events: none;
 }
-.dive {
-  height: 100vh;
-  overflow: hidden;
-}
-.dive-stage {
+.arrival > div {
   position: absolute;
-  inset: 0;
-  perspective: 1000px;
+  left: max(6vw, 100px);
+  top: 62vh;
+  width: min(34vw, 480px);
 }
-.dive-shot {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 34vw;
+.arrival h2 {
   margin: 0;
-  visibility: hidden;
-}
-.dive-shot img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  border-radius: 10px;
-  box-shadow: 0 0 0 1px rgba(238, 242, 247, 0.16), 0 30px 80px rgba(2, 4, 10, 0.7);
-}
-.dive-shot figcaption {
-  margin-top: 12px;
-  font: 500 clamp(14px, 1.3vw, 20px)/1.2 "Geist", sans-serif;
-  color: #eef2f7;
-}
-.dive-title {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: max-content;
-  margin: 0;
-  text-align: center;
+  font-size: clamp(38px, 5vw, 88px);
   font-weight: 600;
-  font-size: clamp(38px, 7vw, 120px);
-  line-height: 0.95;
+  line-height: 0.96;
   letter-spacing: -0.05em;
+  text-wrap: balance;
   color: #eef2f7;
+}
+.arrival p {
+  margin: 16px 0 0;
+  font-size: 18px;
+  line-height: 1.45;
+  color: #c6cfe0;
 }
 @media (max-width: 900px) {
-  .dive-shot { width: 58vw; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .dive-wrap { display: none; }
+  .arrival { height: 110vh; }
+  .arrival > div { left: 24px; right: 24px; top: 66vh; width: auto; }
+  .arrival p { font-size: 16px; }
 }

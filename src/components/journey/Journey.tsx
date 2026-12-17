@@ -1,16 +1,20 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { NEBULA_FRAG } from "./nebula";
-import { pageProgress, routePosition, stations, watchStations } from "./stations";
-import { buildStars, buildWorld, pathAt, STEP } from "./world";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { gaze, islands, pageProgress, watchStations, whereAmI } from "./stations";
+import { buildStars, buildWorld, spots } from "./world";
 import "../styles/Journey.css";
 
 const FULLSCREEN = `void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }`;
 
+const { clamp, lerp, smoothstep } = THREE.MathUtils;
+const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+
 /**
- * The world behind the page. Scrolling flies one camera along a winding route:
- * each section is a place with its own scenery, joined by gates you pass
- * through. A nebula is painted behind it at low resolution.
+ * The world behind the page: a chain of floating islands, each carrying a
+ * working miniature. Scrolling flies one camera from island to island and
+ * circles the one you are visiting. A nebula is painted behind it.
  */
 const Journey = () => {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -22,9 +26,10 @@ const Journey = () => {
     try {
       renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
     } catch {
-      return; // no WebGL: the page background colour stays
+      document.documentElement.classList.add("no-webgl"); // project cards show screenshots instead
+      return;
     }
-    renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+    renderer.toneMapping = THREE.NeutralToneMapping;
     renderer.autoClear = false;
 
     const small = window.innerWidth < 900;
@@ -66,25 +71,42 @@ const Journey = () => {
       { uMap: { value: target.texture }, uScreen: { value: screen } },
     );
 
+    renderer.shadowMap.enabled = !small;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(0x000000, 30, 125);
-    const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 600);
-    const updateWorld = buildWorld(scene, stations.length);
+    scene.fog = new THREE.Fog("#10183a", 45, 170);
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const room = new RoomEnvironment();
+    const studio = pmrem.fromScene(room, 0.04);
+    room.dispose();
+    pmrem.dispose();
+    scene.environment = studio.texture;
+    scene.environmentIntensity = 0.4;
+    const camera = new THREE.PerspectiveCamera(36, 1, 0.3, 400);
+    const world = buildWorld(scene, !small);
     const stars = buildStars(small ? 450 : 1100);
     stars.mesh.renderOrder = -1;
     scene.add(stars.mesh);
 
+    // dims the scene while page text lies over it
+    const cover = { value: 0 };
+    const veilScene = pass(`uniform float uCover; void main() { gl_FragColor = vec4(0.03, 0.045, 0.085, uCover); }`, { uCover: cover });
+    ((veilScene.children[0] as THREE.Mesh).material as THREE.Material).transparent = true;
+
+    let quality = Math.min(window.devicePixelRatio, 1.5);
+    let reach = 1;
     const resize = () => {
       const w = window.innerWidth;
       const h = window.innerHeight;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, small ? 1 : 1.5));
+      renderer.setPixelRatio(quality);
       renderer.setSize(w, h, false);
       renderer.getDrawingBufferSize(screen);
       const s = small ? 0.25 : 0.33;
       target.setSize(Math.max(1, Math.floor(w * s)), Math.max(1, Math.floor(h * s)));
       nebula.uRes.value.set(target.width, target.height);
       camera.aspect = w / h;
-      camera.updateProjectionMatrix();
+      // step back on narrow screens so a whole island still fits
+      reach = clamp(1.5 / camera.aspect, 1, 1.75);
     };
     resize();
     window.addEventListener("resize", resize);
@@ -95,48 +117,112 @@ const Journey = () => {
       mouse.set(e.clientX / window.innerWidth, 1 - e.clientY / window.innerHeight);
     window.addEventListener("pointermove", onMove, { passive: true });
 
-    const look = new THREE.Vector3();
-    let t = 0;
-    let speed = 0;
-    let light = 1;
+    /* ---------- camera ---------- */
+    type Shot = { eye: THREE.Vector3; look: THREE.Vector3; shift: THREE.Vector2 };
+    const shot = (): Shot => ({ eye: new THREE.Vector3(), look: new THREE.Vector3(), shift: new THREE.Vector2() });
+    const from = shot();
+    const to = shot();
+    const last3 = new THREE.Vector3();
+
+    /** Circling island k; t runs 0..1 over the visit. */
+    const visit = (k: number, t: number, out: Shot) => {
+      const f = spots[k];
+      const side = k % 2 ? -1 : 1;
+      const yaw = side * lerp(-0.6, 0.5, t) + gaze.yaw;
+      const d = lerp(20, 16.5, smoothstep(t, 0, 0.8)) * reach;
+      out.look.set(f.x, f.y + 1.7, f.z);
+      out.eye.set(f.x + Math.sin(yaw) * d, f.y + lerp(7.5, 4.6, t) * reach, f.z + Math.cos(yaw) * d);
+      // keep the island clear of the text: beside it, or above it on phones
+      if (small) out.shift.set(0, islands[k] === "contact" ? lerp(0.12, 0.25, t) : 0.17);
+      else out.shift.set(-0.17, 0);
+      return out;
+    };
+    /** The long approach from the top of the page to the first island. */
+    const approach = (t: number, out: Shot) => {
+      const f = spots[0];
+      visit(0, 0, to);
+      const e = smoothstep(t, 0.72, 1);
+      out.eye.set(f.x + Math.sin(t * 5) * 14, f.y + 12, f.z + lerp(190, 70, t)).lerp(to.eye, e);
+      out.look.set(f.x, f.y, out.eye.z - 60).lerp(to.look, e);
+      out.shift.set(0, 0).lerp(to.shift, e);
+      return out;
+    };
+
+    let warp = 0;
+    let travelled = 0;
     let raf = 0;
     let frameNo = 0;
+    let slow = 0;
     let last = performance.now();
     const start = last;
 
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
-      const dt = THREE.MathUtils.clamp((now - last) / 1000, 0, 0.1);
+      const real = (now - last) / 1000;
+      const dt = clamp(real, 0, 0.1);
       last = now;
-      const time = reduced ? 0 : (now - start) / 1000;
+      const time = reduced ? 2 : (now - start) / 1000;
 
-      const before = t;
-      if (!reduced) t += (routePosition() - t) * (1 - Math.exp(-dt * 7));
-      const rate = dt > 0 ? (t - before) / dt : 0; // stations per second
-      speed += (THREE.MathUtils.clamp(rate / 1.6, -1, 1) - speed) * (1 - Math.exp(-dt * 5));
-      const warp = Math.abs(speed);
+      // trade sharpness for smoothness on machines that can't keep up
+      slow = real > 0.024 && real < 0.5 ? slow + 1 : Math.max(0, slow - 2);
+      if (slow > 50 && quality > 0.75) {
+        quality = Math.max(0.75, quality - 0.25);
+        slow = 0;
+        resize();
+      }
+
+      const at = whereAmI();
+      if (reduced) {
+        // no flying: cut from one island to the next
+        const k = at.a < 0 ? 0 : at.travel > 0.5 ? at.b : at.a;
+        Object.assign(at, { a: k, b: k, travel: 0, stay: 0.5, cover: at.a < 0 ? 0.6 : at.cover });
+      }
+      if (!gaze.held) gaze.yaw *= Math.exp(-dt * 2.2);
+
+      let roll = 0;
+      let wide = 0;
+      const e = ease(at.travel);
+      if (at.a < 0) approach(at.stay, from);
+      else {
+        visit(at.a, at.stay, from);
+        if (at.travel > 0) {
+          visit(at.b, 0, to);
+          const arc = Math.sin(Math.PI * e);
+          // look ahead before leaving, and climb over the island just visited
+          from.eye.lerp(to.eye, e).y += arc * 11 * Math.sqrt(reach);
+          from.look.lerp(to.look, ease(clamp(at.travel * 1.2, 0, 1)));
+          from.shift.lerp(to.shift, e);
+          roll = arc * 0.1 * Math.sign(spots[at.a].x - spots[at.b].x || 1);
+          wide = arc * 16;
+        }
+      }
 
       const m = nebula.uMouse.value;
       m.lerp(mouse, 1 - Math.exp(-dt * 4));
+      camera.position.copy(from.eye);
+      if (!reduced) {
+        camera.position.x += (m.x - 0.5) * 1.6;
+        camera.position.y += (m.y - 0.5) * 1.1;
+      }
+      const speed = frameNo && dt > 0 ? last3.distanceTo(from.eye) / dt : 0;
+      last3.copy(from.eye);
+      warp += (clamp((speed - 6) / 70, 0, 1) - warp) * (1 - Math.exp(-dt * 5));
+      travelled += dt * (0.6 + warp * 55);
 
-      // idle drift keeps the world breathing when you stop scrolling
-      const z = -t * STEP - Math.sin(time * 0.25) * 0.8;
-      pathAt(z, camera.position);
-      pathAt(z - 22, look);
-      camera.position.x += (m.x - 0.5) * 3;
-      camera.position.y += (m.y - 0.5) * 2;
-      camera.lookAt(look);
-      camera.rotateZ(-speed * 0.14 + Math.sin(time * 0.17) * 0.02);
-      camera.fov = 60 + warp * 26;
-      camera.updateProjectionMatrix();
+      camera.up.set(0, 1, 0);
+      camera.lookAt(from.look);
+      camera.rotateZ(roll);
+      camera.fov = 36 + wide;
+      const [w, h] = [window.innerWidth, window.innerHeight];
+      camera.setViewOffset(w, h, from.shift.x * w, from.shift.y * h, w, h);
 
-      stars.material.uniforms.uTravel.value = -z + time * 0.6;
-      stars.material.uniforms.uStretch.value = 0.25 + warp * 22;
-      // bright in motion and between places, dim when you settle to read
-      const border = Math.abs((t % 1) - 0.5) * 2;
-      const glow = Math.min(1, 0.3 + warp * 2.2 + border ** 4 * 0.4);
-      light += (glow - light) * (1 - Math.exp(-dt * 2.5));
-      updateWorld(time, z, light);
+      stars.material.uniforms.uTravel.value = reduced ? 0 : travelled;
+      stars.material.uniforms.uStretch.value = 0.25 + warp * 20;
+      cover.value += (at.cover * 0.88 - cover.value) * (1 - Math.exp(-dt * 8));
+      const near = at.a < 0 ? (at.stay > 0.86 ? 0 : -1) : at.travel > 0.5 ? at.b : at.a;
+      world.update(time, dt, at.a, at.b, near, reduced);
+      // build the islands ahead while the page is otherwise idle
+      if (frameNo > 60 && frameNo % 12 === 0 && warp < 0.05) world.prepare();
 
       // the nebula moves slowly, so repaint it every other frame
       if (frameNo++ % 2 === 0) {
@@ -150,6 +236,7 @@ const Journey = () => {
       renderer.clear();
       renderer.render(blitScene, flatCam);
       renderer.render(scene, camera);
+      if (cover.value > 0.005) renderer.render(veilScene, flatCam);
     };
     raf = requestAnimationFrame(frame);
 
@@ -161,8 +248,12 @@ const Journey = () => {
       scene.traverse((o) => {
         const mesh = o as THREE.Mesh;
         mesh.geometry?.dispose();
-        (mesh.material as THREE.Material | undefined)?.dispose();
+        const mat = mesh.material as THREE.MeshBasicMaterial | undefined;
+        mat?.map?.dispose();
+        mat?.dispose();
+        mesh.customDepthMaterial?.dispose();
       });
+      studio.dispose();
       target.dispose();
       renderer.dispose();
     };

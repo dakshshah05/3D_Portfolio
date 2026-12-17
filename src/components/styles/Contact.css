@@ -1,34 +1,31 @@
 .contact-section {
-  margin: auto;
-  padding-bottom: 100px;
-  margin-top: 100px;
   position: relative;
   z-index: 2;
-  /* transparent so the living background flows behind it; a soft scrim
-     keeps the text readable without a hard-edged box */
-  background: transparent;
-  padding-top: 60px;
-  border-top: 1px solid rgba(238, 242, 247, 0.08);
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 90px 0 90px max(6vw, 100px);
+  width: auto;
+  max-width: none;
 }
-.contact-section::before {
-  content: "";
-  position: absolute;
-  inset: -120px -50vw 0;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(to bottom, transparent, rgba(5, 8, 16, 0.55) 140px, rgba(5, 8, 16, 0.7));
+/* the island keeps the right half of the screen to itself */
+.contact-container {
+  width: min(29vw, 460px);
 }
 
 .contact-section h3 {
   font-size: 60px;
   font-weight: 400;
-  text-transform: uppercase;
-  margin: 0;
+  letter-spacing: -0.04em;
+  margin: 0 0 28px;
 }
 
 .contact-flex {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  gap: 28px;
 }
 
 .contact-flex h4 {
@@ -48,6 +45,7 @@
 }
 
 a.contact-social {
+  align-self: flex-start;
   font-size: 25px;
   border-bottom: 1px solid #ccc;
 }
@@ -105,8 +103,7 @@ a.contact-social {
 
 @media only screen and (max-width: 900px) {
   .contact-flex {
-    flex-direction: column;
-    gap: 40px;
+    gap: 20px;
   }
 
   .contact-flex p {
@@ -117,12 +114,13 @@ a.contact-social {
     margin-top: 20px;
   }
 
+  /* the island is seen just above; here it only glows through */
   .contact-section {
-    margin-top: 50px;
-    padding-bottom: 50px;
+    padding: 110px 24px 60px;
+    background: linear-gradient(to bottom, transparent, rgba(5, 8, 16, 0.84) 14vh);
   }
 
   .contact-container {
-    width: calc(100% - 25px);
+    width: 100%;
   }
 }

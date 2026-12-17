@@ -1,24 +1,33 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { projects } from "../../data/projects";
 import { smoother } from "../Navbar";
 
-/** Every section is a place on one continuous route through the 3D world. */
+/** Sections on the side rail. `at` is where the trip to one ends, if not its top. */
 export const stations = [
   { sel: ".landing-section", label: "Start" },
   { sel: "#about", label: "About" },
   { sel: ".whatIDO", label: "What I do" },
-  { sel: ".manifesto-wrap", label: "" },
-  { sel: ".career-section", label: "Experience" },
-  { sel: "#meet", label: "Meet me" },
-  { sel: "#achievements", label: "Wins" },
-  { sel: ".dive-wrap", label: "" },
+  { sel: ".career-section", at: "[data-island=career]", label: "Experience" },
+  { sel: "#meet", at: "[data-island=meet]", label: "Meet me" },
+  { sel: "#achievements", at: "[data-island=wins]", label: "Wins" },
   { sel: "#work", label: "Projects" },
   { sel: "#gallery", label: "Gallery" },
-  { sel: "#github", label: "GitHub" },
-  { sel: ".techstack", label: "Tech stack" },
-  { sel: ".outro-wrap", label: "" },
+  { sel: "#github", at: "[data-island=github]", label: "GitHub" },
+  { sel: ".techstack", at: "[data-island=tech]", label: "Tech stack" },
   { sel: "#contact", label: "Contact" },
 ];
+
+/** Every island, in the order the camera reaches them. */
+export const islands = ["career", "meet", "wins", ...projects.map((p) => p.title), "github", "tech", "contact"];
+
+/** Scroll length of one project, in screen heights, and the part spent looking at it. */
+export const PROJECT_LENGTH = 0.8;
+export const PROJECT_STAY = 0.58;
+export const PROJECTS_SCROLL = (projects.length - 1 + PROJECT_STAY) * PROJECT_LENGTH;
+
+/** Drag to look around: written by the projects section, read by the camera. */
+export const gaze = { yaw: 0, held: false };
 
 export const scrollTop = () => (smoother ? smoother.scrollTop() : window.scrollY);
 
@@ -37,20 +46,43 @@ export const pageProgress = () =>
 export const WHOLE_PAGE = 1e6;
 
 type Stop = { index: number; top: number };
+/** The camera is settled at an island from `from` to `to`; `open` is when text covers it. */
+type Visit = { island: number; from: number; to: number; open: number };
 let stops: Stop[] = [];
+let visits: Visit[] = [];
 
 const measure = () => {
   const y = scrollTop();
+  const vh = window.innerHeight;
+  // sections inside <Depth> are scaled while off screen; its outer box is not
+  const topOf = (el: Element) => (el.closest(".depth") ?? el).getBoundingClientRect().top + y;
+
   stops = [];
   stations.forEach((s, index) => {
-    const el = document.querySelector(s.sel);
+    const el = (s.at && document.querySelector(s.at)) || document.querySelector(s.sel);
     if (!el) return; // lazy or desktop-only sections may be missing
-    // sections inside <Depth> are scaled while off screen; its outer box is not
-    const box = el.closest(".depth") ?? el;
-    const top = index === 0 ? 0 : box.getBoundingClientRect().top + y;
+    const top = index === 0 ? 0 : topOf(el);
     if (!stops.length || top > stops[stops.length - 1].top) stops.push({ index, top });
   });
-  stops.push({ index: stations.length, top: pageHeight() });
+
+  visits = [];
+  document.querySelectorAll<HTMLElement>("[data-island]").forEach((el) => {
+    const id = el.dataset.island!;
+    const from = topOf(el);
+    const last = visits[visits.length - 1];
+    if (last) last.to = Math.max(last.from + 1, from - vh);
+    if (id === "projects") {
+      projects.forEach((p, i) => {
+        const start = from + i * PROJECT_LENGTH * vh;
+        const to = start + PROJECT_STAY * PROJECT_LENGTH * vh;
+        // the sections after the last project scroll in over its island
+        visits.push({ island: islands.indexOf(p.title), from: start, to, open: i === projects.length - 1 ? to + vh * 0.4 : Infinity });
+      });
+    } else {
+      const open = id === "contact" ? Infinity : from + el.offsetHeight - vh * 0.85;
+      visits.push({ island: islands.indexOf(id), from, to: pageHeight() - vh, open });
+    }
+  });
 };
 
 /** Re-measure whenever ScrollTrigger does. Returns a cleanup function. */
@@ -60,15 +92,38 @@ export const watchStations = () => {
   return () => ScrollTrigger.removeEventListener("refresh", measure);
 };
 
-/** Smoothly travel to a section, using its measured (untransformed) position. */
-export const flyTo = (sel: string) => {
-  const stop = stops.find((s) => stations[s.index]?.sel === sel);
-  if (!smoother || !stop) {
-    document.querySelector(sel)?.scrollIntoView({ behavior: "smooth" });
-    return;
-  }
+const unit = (x: number) => Math.min(Math.max(x, 0), 1);
+
+/**
+ * Where the camera is. a -> b is the leg being flown (a is -1 before the first
+ * island), `travel` how far along it we are, `stay` how far through the visit
+ * to `a`, and `cover` how much page text lies over the scene.
+ */
+export const whereAmI = () => {
+  const y = scrollTop();
+  const vh = window.innerHeight;
+  let i = visits.length - 1;
+  while (i >= 0 && visits[i].from > y) i--;
+  const here = visits[i];
+  const next = visits[i + 1];
+  if (!here) return { a: -1, b: next?.island ?? 0, travel: 0, stay: next ? unit(y / next.from) : 0, cover: 0 };
+  const cover = unit((y - here.open) / (vh * 0.5)) * (1 - unit((y - here.to) / (vh * 0.5)));
+  const stay = unit((y - here.from) / Math.max(here.to - here.from, 1));
+  const travel = next ? unit((y - here.to) / Math.max(next.from - here.to, 1)) : 0;
+  return { a: here.island, b: next?.island ?? here.island, travel, stay, cover };
+};
+
+/** Index of the section being read, for the side rail. */
+export const currentStation = () => {
+  const y = scrollTop() + window.innerHeight * 0.5;
+  return stops.reduce((best, s) => (s.top <= y ? s.index : best), 0);
+};
+
+const flyToY = (target: () => number | undefined) => {
+  const goal = target();
+  if (goal === undefined) return;
+  const top = Math.min(goal, pageHeight() - window.innerHeight);
   // tween scrollTop: smoother.scrollTo() mis-scales numbers when speed isn't 1
-  const top = Math.min(stop.top, pageHeight() - window.innerHeight);
   const flight = gsap.to(smoother, {
     scrollTop: top,
     duration: gsap.utils.clamp(1, 3, Math.abs(top - scrollTop()) / 3500),
@@ -76,8 +131,8 @@ export const flyTo = (sel: string) => {
     overwrite: true,
     // late-loading sections can move the target mid-flight: correct on arrival
     onComplete: () => {
-      const now = stops.find((s) => s.index === stop.index);
-      if (now && Math.abs(now.top - stop.top) > 20) flyTo(sel);
+      const now = target();
+      if (now !== undefined && Math.abs(now - goal) > 20) flyToY(target);
     },
   });
   // scrolling by hand takes back control
@@ -86,18 +141,16 @@ export const flyTo = (sel: string) => {
   window.addEventListener("touchstart", stopFlight, { once: true, passive: true });
 };
 
-/**
- * Position on the route, in stations (2.5 = halfway through the third).
- * Travel is quick across the border between two places and slow inside one.
- */
-export const routePosition = () => {
-  if (stops.length < 2) return 0;
-  const y = scrollTop() + window.innerHeight * 0.5;
-  let i = stops.length - 2;
-  while (i > 0 && stops[i].top > y) i--;
-  const a = stops[i];
-  const b = stops[i + 1];
-  const p = Math.min(Math.max((y - a.top) / Math.max(b.top - a.top, 1), 0), 1);
-  const eased = 0.45 * p + 0.55 * (4 * (p - 0.5) ** 3 + 0.5);
-  return a.index + (b.index - a.index) * eased;
+/** Smoothly travel to a section, using its measured (untransformed) position. */
+export const flyTo = (sel: string) => {
+  const find = () => stops.find((s) => stations[s.index].sel === sel)?.top;
+  if (smoother && find() !== undefined) flyToY(find);
+  else document.querySelector(sel)?.scrollIntoView({ behavior: "smooth" });
 };
+
+/** Travel to one project's island. */
+export const flyToProject = (i: number) =>
+  flyToY(() => {
+    const v = visits.find((s) => s.island === islands.indexOf(projects[i].title));
+    return v && v.from + (v.to - v.from) * 0.4;
+  });

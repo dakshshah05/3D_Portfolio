@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { createPortal } from "react-dom";
 import { MdArrowOutward, MdClose } from "react-icons/md";
-import { projects } from "./Work";
+import { projects } from "../data/projects";
 import "./styles/DomeGallery.css";
 
 const COLS = 14;

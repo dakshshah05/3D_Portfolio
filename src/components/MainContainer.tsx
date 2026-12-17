@@ -18,7 +18,7 @@ import Journey from "./journey/Journey";
 import JourneyNav from "./journey/JourneyNav";
 import { WHOLE_PAGE } from "./journey/stations";
 import Depth from "./journey/Depth";
-import ProjectDive from "./journey/ProjectDive";
+import Arrival from "./journey/Arrival";
 import Manifesto from "./Manifesto";
 import Outro from "./Outro";
 import { gsap } from "gsap";
@@ -86,27 +86,29 @@ const MainContainer = ({ children }: PropsWithChildren) => {
                 <span className="marquee-text">AI &amp; MACHINE LEARNING • LLM SECURITY • FULL-STACK DEVELOPMENT • SOFTWARE &amp; ML @ ALCATEL-LUCENT ENTERPRISE • GROWTH @ PLANIGO • COMPUTER VISION • ALGORITHMS • PYTHON • REACT • TYPESCRIPT • FASTAPI • &nbsp;</span>
               </Marquee>
             </div>
+            <Arrival island="career" title="Bengaluru" note="The offices where I build software and machine learning." />
             <Depth>
               <Career />
             </Depth>
+            <Arrival island="meet" title="Say cheese" note="The person behind the projects." />
             <Depth>
               <MeetMe />
             </Depth>
+            <Arrival island="wins" title="The trophy shelf" note="Two first places, a hackathon and a certificate from NASA." />
             <Achievements />
-            <ProjectDive />
-            <Depth>
-              <Work />
-            </Depth>
+            <Work />
             <Suspense fallback={null}>
               <Depth>
                 <DomeGallery />
               </Depth>
+              <Arrival island="github" title="Built block by block" note="Every repository adds to the skyline." />
               <Depth>
                 <GitHubCarousel />
               </Depth>
             </Suspense>
             {isDesktopView && (
               <Suspense fallback={<div>Loading....</div>}>
+                <Arrival island="tech" title="Under the hood" note="The languages, frameworks and tools I work with." />
                 <Depth>
                   <TechStack />
                 </Depth>

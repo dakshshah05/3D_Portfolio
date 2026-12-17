@@ -7,7 +7,7 @@ import Tooltip from "./Tooltip";
 import { SkillRadar, LanguageDonut } from "./Charts";
 import { profile, skills } from "../data/profile";
 import { useGitHub } from "../data/useGitHub";
-import { projects } from "./Work";
+import { projects } from "../data/projects";
 import { initInteractions } from "./utils/interactions";
 import "./styles/MeetMe.css";
 

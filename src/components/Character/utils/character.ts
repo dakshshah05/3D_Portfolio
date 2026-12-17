@@ -41,9 +41,9 @@ const setCharacter = (
                     capMat.color = new THREE.Color("#121316");
                     capMat.roughness = 0.75;
                   } else {
-                    capMat.color = new THREE.Color("#2dd4bf");
+                    capMat.color = new THREE.Color("#ff9f1c");
                     capMat.roughness = 0.35;
-                    capMat.emissive = new THREE.Color("#0f766e");
+                    capMat.emissive = new THREE.Color("#8a4b0a");
                     capMat.emissiveIntensity = 0.35;
                   }
                   capMat.metalness = 0.1;

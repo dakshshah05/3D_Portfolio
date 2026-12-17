@@ -25,7 +25,7 @@ export const achievements = [
     org: "CHRIST (Deemed to be University)",
     date: "Feb 2025",
     blurb: "First place in the university's National Science Day competition.",
-    tone: "#5eead4",
+    tone: "#ffb938",
     icon: "🏆",
   },
   {
@@ -33,7 +33,7 @@ export const achievements = [
     org: "CHRIST (Deemed to be University)",
     date: "Mar 2025",
     blurb: "First place in Dezyra, the university's debugging challenge.",
-    tone: "#a78bfa",
+    tone: "#b98cff",
     icon: "🐞",
   },
   {
@@ -41,7 +41,7 @@ export const achievements = [
     org: "IBM × LabLab AI",
     date: "Apr 2025",
     blurb: "Took part in IBM's Bob hackathon, run with LabLab AI.",
-    tone: "#60a5fa",
+    tone: "#8f9bff",
     icon: "⚡",
   },
   {

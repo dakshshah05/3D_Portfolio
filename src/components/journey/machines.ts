@@ -7,8 +7,8 @@ import { Grow, Kit, seeded } from "./kit";
  */
 
 const C = {
-  white: "#eef1f8", pale: "#c3cbe0", slate: "#5b678c", ink: "#1d2547", night: "#11162e",
-  teal: "#2dd4bf", violet: "#8b6cf0", rose: "#ec5f9f", amber: "#f5b94f", sky: "#4ea8f5",
+  white: "#eef1f8", pale: "#d9cbe0", slate: "#75608c", ink: "#2c1840", night: "#190c28",
+  teal: "#ff9f1c", violet: "#8b6cf0", rose: "#ec5f9f", amber: "#f5b94f", sky: "#4ea8f5",
   red: "#ee5350", green: "#4cb86a", leaf: "#2f9160", wood: "#a86f46", cream: "#fbe9cf", cocoa: "#7a4631",
 };
 
@@ -593,7 +593,7 @@ const skyline: Machine = ({ k, part }) => {
 
 // A motherboard with data running along its traces.
 const computer: Machine = ({ k, part }) => {
-  k.box(0, 0, 0, 8, 0.22, 6, "#14594f");
+  k.box(0, 0, 0, 8, 0.22, 6, "#6e3c08");
   k.box(-0.4, 0.22, 0, 2.6, 0.2, 2.6, C.slate).box(-0.4, 0.42, 0, 1.9, 0.35, 1.9, C.white).box(-0.4, 0.77, 0, 1.1, 0.05, 1.1, C.teal, { glow: true });
   for (let i = -4; i <= 4; i++)
     for (const s of [-1, 1]) k.box(-0.4 + i * 0.27, 0.22, s * 1.42, 0.1, 0.14, 0.24, C.amber).box(-0.4 + s * 1.42, 0.22, i * 0.27, 0.24, 0.14, 0.1, C.amber);

@@ -37,7 +37,7 @@
   padding: 11px 0;
   border: 0;
   background: none;
-  color: #eef2f7;
+  color: #f8f1e7;
   font: 500 13px/1 "Geist", sans-serif;
   cursor: pointer;
 }
@@ -49,7 +49,7 @@
   opacity: 0;
   transform: translate(8px, -50%);
   transition: opacity 0.25s, transform 0.25s;
-  text-shadow: 0 0 12px #050810;
+  text-shadow: 0 0 12px #0b0513;
   pointer-events: none;
 }
 .route.at-start {
@@ -62,7 +62,7 @@
   height: 2px;
   margin-left: auto;
   border-radius: 2px;
-  background: rgba(238, 242, 247, 0.4);
+  background: rgba(248, 241, 231, 0.4);
   transition: width 0.35s, background 0.35s;
 }
 .route .is-here i {
@@ -109,13 +109,13 @@
   line-height: 0.96;
   letter-spacing: -0.05em;
   text-wrap: balance;
-  color: #eef2f7;
+  color: #f8f1e7;
 }
 .arrival p {
   margin: 16px 0 0;
   font-size: 18px;
   line-height: 1.45;
-  color: #c6cfe0;
+  color: #d8cbe2;
 }
 @media (max-width: 900px) {
   .arrival { height: 110vh; }

@@ -24,9 +24,8 @@ const Cursor = () => {
     const cursorPos = { x: 0, y: 0 };
     const trailPoints: { x: number; y: number }[] = [];
     const maxPoints = 25;
-    const ripples: { x: number; y: number; radius: number; alpha: number }[] = [];
-    const sparks: { x: number; y: number; vx: number; vy: number; life: number; hue: number; r: number }[] = [];
-    const palette = [168, 172, 262, 290, 330];
+    type Web = { x: number; y: number; fromX: number; fromY: number; age: number; angles: number[]; reach: number[] };
+    const webs: Web[] = [];
 
     // Track mouse coordinates
     const onMouseMove = (e: MouseEvent) => {
@@ -39,34 +38,28 @@ const Cursor = () => {
       }
     };
 
-    // Track click for splash cursor ripple
+    // A click fires a thread from the nearest bottom corner; it opens into a web
     const onClick = (e: MouseEvent) => {
-      ripples.push({
+      if (webs.length > 5) webs.shift();
+      const n = 11;
+      const start = Math.random() * Math.PI;
+      webs.push({
         x: e.clientX,
         y: e.clientY,
-        radius: 5,
-        alpha: 1,
+        fromX: e.clientX < canvas.width / 2 ? 0 : canvas.width,
+        fromY: canvas.height,
+        age: 0,
+        angles: Array.from({ length: n }, (_, i) => start + ((i + (Math.random() - 0.5) * 0.6) / n) * Math.PI * 2),
+        reach: Array.from({ length: n }, () => 52 + Math.random() * 34),
       });
-      // Splash: a burst of colour droplets
-      for (let i = 0; i < 26; i++) {
-        const a = Math.random() * Math.PI * 2;
-        const sp = 2 + Math.random() * 7;
-        sparks.push({
-          x: e.clientX,
-          y: e.clientY,
-          vx: Math.cos(a) * sp,
-          vy: Math.sin(a) * sp - 1.5,
-          life: 1,
-          hue: palette[Math.floor(Math.random() * palette.length)],
-          r: 2 + Math.random() * 4,
-        });
-      }
     };
 
     document.addEventListener("mousemove", onMouseMove);
     document.addEventListener("click", onClick);
 
     let animationId: number;
+    let last = performance.now();
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const loop = () => {
       // 1. Move circular cursor
@@ -91,12 +84,12 @@ const Cursor = () => {
           ctx.quadraticCurveTo(trailPoints[i].x, trailPoints[i].y, xc, yc);
         }
 
-        ctx.strokeStyle = "rgba(94, 234, 212, 0.35)"; // Accent glow color
+        ctx.strokeStyle = "rgba(255, 185, 56, 0.35)"; // Accent glow color
         ctx.lineWidth = 6;
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
         ctx.shadowBlur = 12;
-        ctx.shadowColor = "#5eead4";
+        ctx.shadowColor = "#ffb938";
         ctx.stroke();
 
         // Inner core
@@ -118,42 +111,54 @@ const Cursor = () => {
         trailPoints.shift();
       }
 
-      // 4. Draw click ripples (Splash Cursor)
-      for (let i = ripples.length - 1; i >= 0; i--) {
-        const ripple = ripples[i];
-        ctx.beginPath();
-        ctx.arc(ripple.x, ripple.y, ripple.radius, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(94, 234, 212, ${ripple.alpha})`;
-        ctx.lineWidth = 3;
-        ctx.shadowBlur = 8;
-        ctx.shadowColor = "#5eead4";
-        ctx.stroke();
-
-        ripple.radius += 3;
-        ripple.alpha -= 0.035;
-
-        if (ripple.alpha <= 0) {
-          ripples.splice(i, 1);
-        }
-      }
-
-      // 5. Splash droplets
+      // 4. Webs shot by clicks
       ctx.shadowBlur = 0;
-      for (let i = sparks.length - 1; i >= 0; i--) {
-        const p = sparks[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vx *= 0.94;
-        p.vy = p.vy * 0.94 + 0.25;
-        p.life -= 0.022;
-        if (p.life <= 0) {
-          sparks.splice(i, 1);
+      ctx.lineCap = "round";
+      const now = performance.now();
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      for (let i = webs.length - 1; i >= 0; i--) {
+        const w = webs[i];
+        w.age += dt;
+        if (w.age > 1.9) {
+          webs.splice(i, 1);
           continue;
         }
+        const fade = 1 - Math.max(0, (w.age - 1.1) / 0.8);
+        const fly = Math.min(w.age / 0.12, 1);
+        const open = still ? 1 : 1 - (1 - Math.min(Math.max(w.age - 0.1, 0) / 0.28, 1)) ** 3;
+        const sag = Math.max(0, w.age - 1.1) ** 2 * 26; // lets go and drops at the end
+        ctx.strokeStyle = `rgba(255, 246, 230, ${0.75 * fade})`;
+        if (!still) {
+          ctx.lineWidth = 1.8;
+          ctx.globalAlpha = Math.max(0, 1 - w.age / 0.7);
+          ctx.beginPath();
+          ctx.moveTo(w.fromX, w.fromY);
+          ctx.quadraticCurveTo((w.fromX + w.x) / 2, (w.fromY + w.y) / 2 + 30 * w.age, w.fromX + (w.x - w.fromX) * fly, w.fromY + (w.y - w.fromY) * fly);
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+        const n = w.angles.length;
+        const px = (k: number, r: number) => w.x + Math.cos(w.angles[k % n]) * w.reach[k % n] * r * open;
+        const py = (k: number, r: number) => w.y + sag * (1 + r) + Math.sin(w.angles[k % n]) * w.reach[k % n] * r * open;
+        ctx.lineWidth = 1.5;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
-        ctx.fillStyle = `hsla(${p.hue}, 90%, 68%, ${p.life})`;
-        ctx.fill();
+        for (let k = 0; k < n; k++) {
+          ctx.moveTo(px(k, 0), py(k, 0));
+          ctx.lineTo(px(k, 1), py(k, 1));
+        }
+        ctx.stroke();
+        ctx.lineWidth = 0.9;
+        ctx.beginPath();
+        for (const r of [0.2, 0.36, 0.53, 0.71, 0.9]) {
+          ctx.moveTo(px(0, r), py(0, r));
+          for (let k = 1; k <= n; k++) {
+            const mx = (px(k - 1, r) + px(k, r)) / 2;
+            const my = (py(k - 1, r) + py(k, r)) / 2;
+            ctx.quadraticCurveTo(mx + (w.x - mx) * 0.22, my + (w.y + sag - my) * 0.22, px(k, r), py(k, r));
+          }
+        }
+        ctx.stroke();
       }
 
       animationId = requestAnimationFrame(loop);

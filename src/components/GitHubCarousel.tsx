@@ -8,8 +8,8 @@ import "./styles/GitHubCarousel.css";
 
 const LANG_DOT: Record<string, string> = {
   JavaScript: "#fbbf24",
-  TypeScript: "#60a5fa",
-  Python: "#5eead4",
+  TypeScript: "#8f9bff",
+  Python: "#ffb938",
 };
 
 const pretty = (n: string) => n.replace(/[-_]/g, " ");
@@ -30,7 +30,7 @@ const RepoCard = ({ r }: { r: Repo }) => (
     <h4>{pretty(r.name)}</h4>
     <div className="gh-card-bottom">
       <span className="gh-lang">
-        <i style={{ background: LANG_DOT[r.language || ""] || "#94a3b8" }} />
+        <i style={{ background: LANG_DOT[r.language || ""] || "#b3a3c4" }} />
         {r.language || "Mixed"}
       </span>
       <MdArrowOutward />

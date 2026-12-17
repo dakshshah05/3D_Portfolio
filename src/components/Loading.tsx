@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import "./styles/Loading.css";
+import WebSpin from "./WebSpin";
 import { useLoading } from "../context/LoadingProvider";
 
 import Marquee from "react-fast-marquee";
@@ -60,6 +61,7 @@ const Loading = ({ percent }: { percent: number }) => {
         </div>
       </div>
       <div className="loading-screen">
+        <WebSpin percent={percent} />
         <div className="loading-marquee">
           <Marquee>
             <span> AI/ML Developer</span> <span>Full-Stack Engineer</span>

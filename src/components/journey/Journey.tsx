@@ -3,6 +3,8 @@ import * as THREE from "three";
 import { NEBULA_FRAG } from "./nebula";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { gaze, islands, pageProgress, watchStations, whereAmI } from "./stations";
+import { buildHero, HERO_STAND, Motion } from "./hero";
+import { silkShared } from "./silk";
 import { buildStars, buildWorld, spots } from "./world";
 import "../styles/Journey.css";
 
@@ -74,7 +76,7 @@ const Journey = () => {
     renderer.shadowMap.enabled = !small;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog("#10183a", 45, 170);
+    scene.fog = new THREE.Fog("#241040", 45, 170);
     const pmrem = new THREE.PMREMGenerator(renderer);
     const room = new RoomEnvironment();
     const studio = pmrem.fromScene(room, 0.04);
@@ -88,9 +90,21 @@ const Journey = () => {
     stars.mesh.renderOrder = -1;
     scene.add(stars.mesh);
 
+    const hero = buildHero(scene, small, !small);
+
     // dims the scene while page text lies over it
     const cover = { value: 0 };
-    const veilScene = pass(`uniform float uCover; void main() { gl_FragColor = vec4(0.03, 0.045, 0.085, uCover); }`, { uCover: cover });
+    const shade = { value: 0 };
+    const veilScene = pass(
+      `uniform float uCover; uniform float uShade; uniform vec2 uScreen;
+       void main() {
+         vec2 uv = gl_FragCoord.xy / uScreen;
+         // headings sit on the left, or along the bottom on phones
+         float side = 1.0 - smoothstep(0.12, 0.5, ${small ? "uv.y" : "uv.x"});
+         gl_FragColor = vec4(0.05, 0.022, 0.085, max(uCover, side * uShade));
+       }`,
+      { uCover: cover, uShade: shade, uScreen: { value: screen } },
+    );
     ((veilScene.children[0] as THREE.Mesh).material as THREE.Material).transparent = true;
 
     let quality = Math.min(window.devicePixelRatio, 1.5);
@@ -148,6 +162,84 @@ const Journey = () => {
       return out;
     };
 
+    /* ---------- the hero's route ---------- */
+    const SWINGS = 3; // per flight between two islands
+    const heroAt = new THREE.Vector3();
+    const anchor = new THREE.Vector3();
+    const perch = new THREE.Vector3();
+    const hook = new THREE.Vector3();
+    const [v1, v2, v3] = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
+    const MOODS: Motion[] = ["sit", "dangle", "wave"];
+
+    /** Where the hero waits on island k: on the rim, or hanging from a thread. */
+    const rest = (k: number, time: number, at: THREE.Vector3, tie: THREE.Vector3): Motion => {
+      const f = spots[k];
+      const mood = islands[k] === "contact" ? "wave" : MOODS[k % 3];
+      const side = k % 2 ? 1 : -1;
+      const bob = Math.sin(time * 0.6 + k) * 0.18;
+      if (mood === "dangle") {
+        const s = reduced ? 0 : Math.sin(time * 1.1) * 0.13;
+        tie.set(f.x + side * 5, f.y + 15, f.z + 1.5);
+        at.set(tie.x + Math.sin(s) * 11.6, tie.y - Math.cos(s) * 11.6, tie.z);
+      } else {
+        at.set(f.x + side * 3.5, f.y + bob + (mood === "sit" ? 0.14 : HERO_STAND), f.z + (mood === "sit" ? 3.0 : 2.1));
+        tie.copy(at).setY(at.y + 14);
+      }
+      return mood;
+    };
+
+    const moveHero = (at: ReturnType<typeof whereAmI>, time: number, dt: number) => {
+      let motion: Motion = "swing";
+      let [phase, grip, shot, yaw] = [0, 0, 1, 0];
+      if (at.a < 0) {
+        // opening: a wide pendulum across the screen, drifting back as you read on
+        const turn = time * 1.15;
+        const angle = Math.sin(turn) * (small ? 0.5 : 0.95);
+        phase = 0.5 + 0.5 * Math.sin(turn) * Math.sign(Math.cos(turn) || 1);
+        grip = Math.cos(turn) > 0 ? 0 : 1;
+        shot = smoothstep(Math.abs(Math.cos(turn)), 0.02, 0.3);
+        // on phones the avatar fills the middle, so swing above it
+        const span = small ? camera.aspect * 11 : Math.min(camera.aspect * 7.2, 13);
+        const drop = small ? 8.2 : 13.5;
+        const away = 21 + smoothstep(at.stay, 0.03, 0.2) * 16;
+        hook.set(0, 11.5, -away).applyMatrix4(camera.matrixWorld);
+        v1.set(Math.sin(angle) * span, 11.5 - Math.cos(angle) * drop, -away).applyMatrix4(camera.matrixWorld);
+        yaw = Math.cos(turn) * 1.15;
+        // then down to the first island
+        const land = smoothstep(at.stay, 0.8, 0.96);
+        const mood = rest(0, time, perch, anchor);
+        heroAt.lerpVectors(v1, perch, land);
+        anchor.lerp(hook, 1 - land);
+        if (land > 0.97) motion = mood;
+        yaw *= 1 - land;
+      } else if (at.travel <= 0.001 || reduced) {
+        motion = rest(at.a, time, heroAt, anchor);
+        yaw = camera.position.x > heroAt.x ? 0.35 : -0.35;
+      } else {
+        // leave a little before the camera and arrive a little before it
+        const t = ease(clamp(at.travel * 1.12, 0, 1));
+        const start = rest(at.a, time, v1, v2);
+        const land = rest(at.b, time, perch, v3);
+        const n = Math.min(Math.floor(t * SWINGS), SWINGS - 1);
+        phase = t * SWINGS - n;
+        grip = n % 2 ? 1 : 0;
+        shot = smoothstep(phase, 0, 0.16);
+        const sway = (n % 2 ? 1 : -1) * 4;
+        const rise = Math.sin(Math.PI * t) * 7;
+        heroAt.lerpVectors(v1, perch, t);
+        heroAt.y += rise - Math.sin(Math.PI * phase) * 3.4;
+        heroAt.x += sway * Math.sin(Math.PI * phase);
+        anchor.lerpVectors(v1, perch, (n + 0.5) / SWINGS);
+        anchor.y += 18 + Math.sin((Math.PI * (n + 0.5)) / SWINGS) * 7;
+        anchor.x -= sway * 1.6;
+        yaw = Math.PI + (n % 2 ? -0.5 : 0.5);
+        if (t < 0.015) motion = start;
+        else if (t > 0.985) [motion, yaw] = [land, 0];
+        if (motion !== "swing" && motion !== "dangle") shot = 1;
+      }
+      hero.update({ time, dt, at: heroAt, anchor, motion, phase, grip: grip as 0 | 1, shot, yaw, eye: camera.position, still: reduced });
+    };
+
     let warp = 0;
     let travelled = 0;
     let raf = 0;
@@ -191,6 +283,7 @@ const Journey = () => {
           // look ahead before leaving, and climb over the island just visited
           from.eye.lerp(to.eye, e).y += arc * 11 * Math.sqrt(reach);
           from.look.lerp(to.look, ease(clamp(at.travel * 1.2, 0, 1)));
+          if (arc > 0) from.look.lerp(heroAt, arc * 0.55); // keep the hero in frame
           from.shift.lerp(to.shift, e);
           roll = arc * 0.1 * Math.sign(spots[at.a].x - spots[at.b].x || 1);
           wide = arc * 16;
@@ -216,9 +309,15 @@ const Journey = () => {
       const [w, h] = [window.innerWidth, window.innerHeight];
       camera.setViewOffset(w, h, from.shift.x * w, from.shift.y * h, w, h);
 
+      camera.updateMatrixWorld();
+      moveHero(at, time, dt);
+      silkShared.uTime.value = time;
+      silkShared.uPixel.value = (2 * Math.tan((camera.fov * Math.PI) / 360)) / screen.y;
+
       stars.material.uniforms.uTravel.value = reduced ? 0 : travelled;
       stars.material.uniforms.uStretch.value = 0.25 + warp * 20;
       cover.value += (at.cover * 0.88 - cover.value) * (1 - Math.exp(-dt * 8));
+      shade.value += ((at.a < 0 ? 0 : 0.78) - shade.value) * (1 - Math.exp(-dt * 4));
       const near = at.a < 0 ? (at.stay > 0.86 ? 0 : -1) : at.travel > 0.5 ? at.b : at.a;
       world.update(time, dt, at.a, at.b, near, reduced);
       // build the islands ahead while the page is otherwise idle
@@ -236,7 +335,7 @@ const Journey = () => {
       renderer.clear();
       renderer.render(blitScene, flatCam);
       renderer.render(scene, camera);
-      if (cover.value > 0.005) renderer.render(veilScene, flatCam);
+      if (Math.max(cover.value, shade.value) > 0.005) renderer.render(veilScene, flatCam);
     };
     raf = requestAnimationFrame(frame);
 

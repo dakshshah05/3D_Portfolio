@@ -50,19 +50,19 @@
   line-height: 0.98;
   letter-spacing: -0.045em;
   text-wrap: balance;
-  color: #eef2f7;
+  color: #f8f1e7;
 }
 .work-kind {
   margin: 18px 0 4px;
   font-size: 18px;
   line-height: 1.4;
-  color: #eef2f7;
+  color: #f8f1e7;
 }
 .work-tools {
   margin: 0;
   font-size: 15px;
   line-height: 1.5;
-  color: #b4bed3;
+  color: #c9bad6;
 }
 .work-actions {
   display: flex;
@@ -72,10 +72,10 @@
 }
 .work-actions > * {
   padding: 13px 22px;
-  border: 1px solid rgba(238, 242, 247, 0.35);
+  border: 1px solid rgba(248, 241, 231, 0.35);
   border-radius: 99px;
-  background: rgba(10, 14, 23, 0.45);
-  color: #eef2f7;
+  background: rgba(18, 10, 28, 0.45);
+  color: #f8f1e7;
   font: 500 15px/1.2 "Geist", sans-serif;
   cursor: pointer;
   transition: background 0.25s, color 0.25s, border-color 0.25s;
@@ -83,12 +83,12 @@
 .work-actions > button {
   background: var(--accentColor);
   border-color: var(--accentColor);
-  color: #0a0e17;
+  color: #120a1c;
 }
 .work-actions > *:hover {
-  background: #eef2f7;
-  border-color: #eef2f7;
-  color: #0a0e17;
+  background: #f8f1e7;
+  border-color: #f8f1e7;
+  color: #120a1c;
 }
 .work-map {
   position: absolute;
@@ -107,11 +107,11 @@
   width: 18px;
   height: 3px;
   border-radius: 3px;
-  background: rgba(238, 242, 247, 0.35);
+  background: rgba(248, 241, 231, 0.35);
   transition: width 0.35s, background 0.35s;
 }
 .work-map button:hover i {
-  background: #eef2f7;
+  background: #f8f1e7;
 }
 .work-map .is-here i {
   width: 40px;
@@ -123,7 +123,7 @@
   top: 146px;
   margin: 0;
   font-size: 14px;
-  color: #b4bed3;
+  color: #c9bad6;
 }
 .work :is(a, button):focus-visible {
   outline: 2px solid var(--accentColor);
@@ -189,7 +189,7 @@
 .modal-backdrop {
   position: absolute;
   inset: 0;
-  background-color: rgba(5, 8, 16, 0.85);
+  background-color: rgba(11, 5, 19, 0.85);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -200,7 +200,7 @@
   max-width: 950px;
   height: 80vh;
   max-height: 700px;
-  background-color: #0e1320;
+  background-color: #170d24;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 24px;
   overflow: hidden;
@@ -218,7 +218,7 @@
   height: 36px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  background-color: rgba(10, 14, 23, 0.6);
+  background-color: rgba(18, 10, 28, 0.6);
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -230,9 +230,9 @@
 
 .modal-close-btn:hover {
   background-color: var(--accentColor);
-  color: #0a0e17;
+  color: #120a1c;
   border-color: var(--accentColor);
-  box-shadow: 0 0 15px rgba(94, 234, 212, 0.3);
+  box-shadow: 0 0 15px rgba(255, 185, 56, 0.3);
 }
 
 .modal-image-side {
@@ -251,7 +251,7 @@
 .modal-image-gradient {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent 80%, #0e1320 100%);
+  background: linear-gradient(90deg, transparent 80%, #170d24 100%);
 }
 
 .modal-info-side {
@@ -261,7 +261,7 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  background-color: #0e1320;
+  background-color: #170d24;
 }
 
 .modal-category {
@@ -355,28 +355,28 @@
 .project-detail-tools {
   font-family: monospace;
   color: var(--accentColor) !important;
-  background-color: rgba(94, 234, 212, 0.04);
+  background-color: rgba(255, 185, 56, 0.04);
   padding: 8px 12px;
   border-radius: 6px;
-  border: 1px solid rgba(94, 234, 212, 0.1);
+  border: 1px solid rgba(255, 185, 56, 0.1);
 }
 
 .modal-action-btn {
   align-self: flex-start;
   padding: 12px 28px;
   background-color: var(--accentColor);
-  color: #0a0e17;
+  color: #120a1c;
   font-weight: 600;
   border-radius: 8px;
   text-decoration: none;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 14px rgba(94, 234, 212, 0.25);
+  box-shadow: 0 4px 14px rgba(255, 185, 56, 0.25);
   margin-top: 10px;
 }
 
 .modal-action-btn:hover {
   opacity: 0.95;
-  box-shadow: 0 6px 20px rgba(94, 234, 212, 0.4);
+  box-shadow: 0 6px 20px rgba(255, 185, 56, 0.4);
 }
 
 /* ── Responsive 3D Carousel & Modal ── */
@@ -394,7 +394,7 @@
   }
   
   .modal-image-gradient {
-    background: linear-gradient(0deg, #0e1320 0%, transparent 100%);
+    background: linear-gradient(0deg, #170d24 0%, transparent 100%);
   }
   
   .modal-info-side {

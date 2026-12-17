@@ -29,12 +29,12 @@ void main() {
                 fbm(p * 2.0 + 3.0 * q + vec2(8.3, 2.8) - t * 1.2));
   float n = fbm(p * 1.8 + (3.0 + uVel * 3.0) * r);
 
-  // palette drifts from teal (top of page) through violet to rose (bottom)
-  vec3 teal = vec3(0.10, 0.62, 0.58);
-  vec3 violet = vec3(0.38, 0.24, 0.78);
-  vec3 rose = vec3(0.72, 0.20, 0.45);
-  vec3 tint = mix(mix(teal, violet, smoothstep(0.0, 0.55, uScroll)), rose, smoothstep(0.55, 1.0, uScroll));
-  vec3 col = mix(vec3(0.02, 0.03, 0.06), tint, smoothstep(0.35, 0.95, n) * 0.55);
+  // the sky drifts from marigold dusk through plum to a rose dawn
+  vec3 dusk = vec3(0.78, 0.36, 0.08);
+  vec3 plum = vec3(0.42, 0.16, 0.66);
+  vec3 dawn = vec3(0.80, 0.24, 0.36);
+  vec3 tint = mix(mix(dusk, plum, smoothstep(0.0, 0.4, uScroll)), dawn, smoothstep(0.6, 1.0, uScroll));
+  vec3 col = mix(vec3(0.045, 0.02, 0.08), tint, smoothstep(0.35, 0.95, n) * 0.5);
   col += tint * pow(length(r), 3.0) * 0.08;
 
   // cursor light
@@ -42,15 +42,8 @@ void main() {
   float d = length(p - m);
   col += tint * 0.22 * exp(-d * d * 7.0);
 
-  // faint perspective floor grid near the bottom, scrolling with the page
-  float horizon = 0.18;
-  if (uv.y < horizon + 0.25) {
-    float z = 1.0 / max(horizon + 0.25 - uv.y, 0.02);
-    vec2 g = vec2((uv.x - 0.5) * z * 2.0, z + uScroll * 40.0 + uTime * 0.3);
-    vec2 gl = abs(fract(g) - 0.5) / fwidth(g);
-    float line = 1.0 - min(min(gl.x, gl.y), 1.0);
-    col += tint * line * 0.10 * smoothstep(horizon + 0.25, 0.0, uv.y);
-  }
+  // city glow along the bottom
+  col += mix(dusk, tint, 0.5) * 0.22 * exp(-uv.y * 4.5);
 
   // vignette + film grain
   col *= 1.0 - 0.55 * dot(uv - 0.5, uv - 0.5) * 2.0;

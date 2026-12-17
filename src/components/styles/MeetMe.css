@@ -31,7 +31,7 @@
   color: var(--accentColor);
 }
 .mm-head-big span {
-  background: linear-gradient(90deg, #5eead4, #a78bfa, #f472b6);
+  background: linear-gradient(90deg, #ffb938, #b98cff, #f472b6);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -66,7 +66,7 @@
   font-size: 12px;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: #94a3b8;
+  color: #b3a3c4;
 }
 .mm-cell h3 {
   margin: 0 0 6px;
@@ -80,7 +80,7 @@
 }
 .mm-small {
   margin: 12px 0 0;
-  color: #94a3b8;
+  color: #b3a3c4;
   font-size: 14px;
   line-height: 1.5;
 }
@@ -98,7 +98,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(94, 234, 212, 0.14), transparent 60%);
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 185, 56, 0.14), transparent 60%);
   opacity: 0;
   transition: opacity 0.4s;
   pointer-events: none;
@@ -107,14 +107,14 @@
   opacity: 1;
 }
 .glass:hover {
-  border-color: rgba(94, 234, 212, 0.35);
+  border-color: rgba(255, 185, 56, 0.35);
 }
 .clay {
-  background: linear-gradient(145deg, #1f2a44, #141c30);
+  background: linear-gradient(145deg, #2d1b42, #231436);
   border-radius: 34px;
   box-shadow:
     14px 14px 30px rgba(0, 0, 0, 0.45),
-    -8px -8px 22px rgba(80, 110, 170, 0.12),
+    -8px -8px 22px rgba(130, 90, 170, 0.12),
     inset 4px 4px 10px rgba(255, 255, 255, 0.08),
     inset -6px -6px 14px rgba(0, 0, 0, 0.35);
 }
@@ -126,15 +126,15 @@
   pointer-events: none;
 }
 .neo {
-  background: #0d1322;
-  box-shadow: 10px 10px 24px #060a12, -10px -10px 24px #141d32;
+  background: #170c24;
+  box-shadow: 10px 10px 24px #0b0513, -10px -10px 24px #211233;
   border: 1px solid rgba(255, 255, 255, 0.03);
 }
 .brutal {
   background: var(--accentColor);
-  color: #04110f;
-  border: 3px solid #04110f;
-  box-shadow: 8px 8px 0 #a78bfa;
+  color: #1a0d02;
+  border: 3px solid #1a0d02;
+  box-shadow: 8px 8px 0 #b98cff;
   border-radius: 18px;
 }
 
@@ -190,7 +190,7 @@
   text-align: center;
   font-family: "Caveat", cursive;
   font-size: 24px;
-  color: #1f2937;
+  color: #2d1b42;
 }
 .tape {
   position: absolute;
@@ -227,13 +227,13 @@
   font-size: clamp(36px, 4vw, 58px);
   font-weight: 700;
   line-height: 1;
-  background: linear-gradient(180deg, #fff, #5eead4);
+  background: linear-gradient(180deg, #fff, #ffb938);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 .mm-stat-label {
-  color: #94a3b8;
+  color: #b3a3c4;
   font-size: 13px;
   margin-top: 6px;
 }
@@ -252,8 +252,8 @@
   width: 160px;
   height: 160px;
   border-radius: 50%;
-  border: 1px solid rgba(94, 234, 212, 0.25);
-  background: conic-gradient(from 0deg, rgba(94, 234, 212, 0.35), transparent 25%);
+  border: 1px solid rgba(255, 185, 56, 0.25);
+  background: conic-gradient(from 0deg, rgba(255, 185, 56, 0.35), transparent 25%);
   animation: mmSpin 4s linear infinite;
 }
 @keyframes mmSpin {
@@ -290,7 +290,7 @@
 .tt-anchor:hover .mm-chip,
 .tt-anchor:focus .mm-chip {
   background: var(--accentColor);
-  color: #04110f;
+  color: #1a0d02;
   transform: translateY(-3px);
 }
 .tt-anchor {
@@ -308,8 +308,8 @@
   transition: transform 0.2s, box-shadow 0.2s;
 }
 .mm-cta:hover {
-  color: #04110f;
-  box-shadow: 3px 3px 0 #a78bfa;
+  color: #1a0d02;
+  box-shadow: 3px 3px 0 #b98cff;
 }
 .mm-cta svg {
   font-size: 40px;
@@ -325,9 +325,9 @@
   border-radius: 10px;
   font-size: 13px;
   line-height: 1.4;
-  color: #e2e8f0;
-  background: rgba(15, 23, 42, 0.92);
-  border: 1px solid rgba(94, 234, 212, 0.35);
+  color: #efe6f2;
+  background: rgba(28, 16, 42, 0.92);
+  border: 1px solid rgba(255, 185, 56, 0.35);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
   opacity: 0;
   visibility: hidden;

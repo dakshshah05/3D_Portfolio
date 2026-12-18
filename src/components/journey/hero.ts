@@ -306,8 +306,49 @@ export const buildHero = (scene: THREE.Scene, small: boolean, shadows: boolean) 
     bones[bone].add(spool);
   }
 
-  const threads = [liveThread(0.05), liveThread(0.05)];
+  // four jointed legs folded against the back, unfolding on demand
+  const legs = [-1, 1].flatMap((side) =>
+    [0, 1].map((pair) => {
+      const mount = new THREE.Group();
+      mount.position.set(side * (0.07 + pair * 0.02), 0.3 - pair * 0.13, -0.115);
+      bones[1].add(mount);
+      const lengths = [0.3, 0.42, 0.44];
+      const joints: THREE.Group[] = [];
+      let parent: THREE.Object3D = mount;
+      lengths.forEach((len, n) => {
+        const joint = new THREE.Group();
+        if (n) joint.position.y = lengths[n - 1];
+        parent.add(joint);
+        const r = 0.036 - n * 0.008;
+        const seg = new THREE.Mesh(
+          n === 2 ? new THREE.ConeGeometry(r, len, 10).translate(0, len / 2, 0) : new THREE.CylinderGeometry(r * 0.8, r, len, 10).translate(0, len / 2, 0),
+          metal,
+        );
+        seg.castShadow = shadows;
+        const knuckle = new THREE.Mesh(new THREE.SphereGeometry(r * 1.35, 12, 10), n ? glow : metal);
+        joint.add(seg, knuckle);
+        joints.push(joint);
+        parent = joint;
+      });
+      const out = V(side * 0.9, 0.55 - pair * 0.75, -0.42).normalize();
+      const across = new THREE.Vector3().crossVectors(out, UP).normalize();
+      const down = new THREE.Vector3().crossVectors(out, across);
+      const open = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(down, out, across));
+      const flatX = V(side, 0, 0);
+      const flatY = V(0, -1, -0.15).normalize();
+      const shut = new THREE.Quaternion().setFromRotationMatrix(
+        new THREE.Matrix4().makeBasis(flatX, flatY, new THREE.Vector3().crossVectors(flatX, flatY)),
+      );
+      return { mount, joints, open, shut, phase: side + pair * 2 };
+    }),
+  );
+  let unfold = 0;
+
+  const threads = [liveThread(0.05), liveThread(0.05), liveThread(0.045)];
   threads.forEach((t) => scene.add(t.mesh));
+  const shotAt = V(0, 0, 0);
+  let shotTime = -10;
+  const aimDir = V(0, 0, 0);
 
   /* ---------- movement ---------- */
   const now: Pose = WAVE.map((d) => d.clone());
@@ -325,13 +366,18 @@ export const buildHero = (scene: THREE.Scene, small: boolean, shadows: boolean) 
 
   return {
     root,
+    /** Fire a thread from the free hand at a point in the world. */
+    fire: (target: THREE.Vector3, time: number) => {
+      shotAt.copy(target);
+      shotTime = time;
+    },
     /**
      * at: hips. anchor: where the thread is tied. phase: 0..1 through one swing.
      * grip: 0 left hand, 1 right hand. shot: how much of the thread has been fired.
      */
     update: (o: {
       time: number; dt: number; at: THREE.Vector3; anchor: THREE.Vector3; motion: Motion;
-      phase: number; grip: 0 | 1; shot: number; yaw: number; eye: THREE.Vector3; still: boolean;
+      phase: number; grip: 0 | 1; shot: number; yaw: number; eye: THREE.Vector3; still: boolean; legs: number;
     }) => {
       const { time, dt, motion, phase, grip, still } = o;
       const held = motion === "swing" || motion === "dangle";
@@ -355,6 +401,15 @@ export const buildHero = (scene: THREE.Scene, small: boolean, shadows: boolean) 
         goal[6].z += Math.sin(time * 1.3 + 1.6) * 0.12;
       }
       goal[8].z += Math.sin(time * 1.6) * 0.012; // breathing
+      // the free arm points at whatever it is shooting
+      const since = time - shotTime;
+      const free = held ? 1 - grip : 1;
+      const aim = still ? 0 : smoothstep(since, 0, 0.08) * (1 - smoothstep(since, 0.55, 0.8));
+      if (aim > 0) {
+        aimDir.copy(shotAt).sub(root.position).applyQuaternion(inv.copy(root.quaternion).invert()).normalize();
+        goal[free * 4].lerp(aimDir, aim).normalize();
+        goal[free * 4 + 1].lerp(aimDir, aim).normalize();
+      }
       now.forEach((d, i) => d.lerp(goal[i], rate).normalize());
 
       // root: hang in line with the thread, or stand upright
@@ -382,10 +437,33 @@ export const buildHero = (scene: THREE.Scene, small: boolean, shadows: boolean) 
         if (bone.parent < 0) bones[i].quaternion.copy(turn[i]);
         else bones[i].quaternion.copy(inv.copy(turn[bone.parent]).invert()).multiply(turn[i]);
       });
+      // legs
+      unfold += (o.legs - unfold) * (still ? 1 : 1 - Math.exp(-dt * 3.2));
+      legs.forEach(({ mount, joints, open, shut, phase: ph }) => {
+        const e = smoothstep(unfold, 0, 1);
+        mount.visible = unfold > 0.02;
+        mount.scale.setScalar(0.25 + 0.75 * e);
+        mount.quaternion.slerpQuaternions(shut, open, e);
+        const sway = still ? 0 : Math.sin(time * 2.2 + ph) * 0.12;
+        joints[1].rotation.z = -(0.25 + 0.9 * e) - sway;
+        joints[2].rotation.z = -(0.15 + 1.25 * e) + sway * 0.7;
+        joints[1].rotation.z *= e > 0.01 ? 1 : 0;
+      });
       root.updateMatrixWorld(true);
 
+      // a thread fired at a target
+      const fired = threads[2];
+      const fly = clamp(since / 0.12, 0, 1);
+      fired.strength.value = still || since < 0 ? 0 : 1.5 * (1 - smoothstep(since, 0.35, 0.75));
+      fired.mesh.visible = fired.strength.value > 0.02;
+      if (fired.mesh.visible) {
+        hand.set(free ? -0.34 : 0.34, -0.01, 0);
+        bones[free ? 8 : 4].localToWorld(hand);
+        fired.set(hand, shotAt, fly, time);
+      }
+
       // thread from the gripping hand to its anchor
-      threads.forEach((t, i) => {
+      threads.slice(0, 2).forEach((t, i) => {
         const live = held && i === grip;
         t.strength.value += ((live ? 1.6 : 0) - t.strength.value) * (still ? 1 : 1 - Math.exp(-dt * (live ? 30 : 5)));
         t.mesh.visible = t.strength.value > 0.02;

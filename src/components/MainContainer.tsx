@@ -15,6 +15,7 @@ import Achievements from "./Achievements";
 import MenuOverlay from "./MenuOverlay";
 import ScrollProgress from "./ScrollProgress";
 import Journey from "./journey/Journey";
+import ScreenWeb from "./ScreenWeb";
 import JourneyNav from "./journey/JourneyNav";
 import { WHOLE_PAGE } from "./journey/stations";
 import Depth from "./journey/Depth";
@@ -66,6 +67,7 @@ const MainContainer = ({ children }: PropsWithChildren) => {
   return (
     <div className="container-main">
       <Journey />
+      <ScreenWeb />
       <ScrollProgress />
       <div className="grain" aria-hidden />
       <Cursor />

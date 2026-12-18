@@ -237,7 +237,44 @@ const Journey = () => {
         else if (t > 0.985) [motion, yaw] = [land, 0];
         if (motion !== "swing" && motion !== "dangle") shot = 1;
       }
-      hero.update({ time, dt, at: heroAt, anchor, motion, phase, grip: grip as 0 | 1, shot, yaw, eye: camera.position, still: reduced });
+      // legs come out to stand on, to hang, and now and then mid-swing
+      const legs = motion === "wave" || motion === "dangle" || (motion === "swing" && Math.sin(time * 0.45) > 0.55) ? 1 : 0;
+      hero.update({ time, dt, at: heroAt, anchor, motion, phase, grip: grip as 0 | 1, shot, yaw, eye: camera.position, still: reduced, legs });
+      if (!reduced) shoot(at, time, motion);
+    };
+
+    /* ---------- web shots ---------- */
+    let lastShot = -99;
+    let lastLeg = "";
+    let splat: { at: number; x: number; y: number } | null = null;
+    const ndc = new THREE.Vector3();
+    const shoot = (at: ReturnType<typeof whereAmI>, time: number, motion: Motion) => {
+      if (splat && time >= splat.at) {
+        window.dispatchEvent(new CustomEvent("web-splat", { detail: { x: splat.x, y: splat.y } }));
+        splat = null;
+      }
+      if (time - lastShot < 5) return;
+      const leg = `${at.a}>${at.b}`;
+      const midFlight = at.travel > 0.42 && at.travel < 0.62 && leg !== lastLeg;
+      const opening = at.a < 0 && at.stay < 0.05 && time > 9 && time - lastShot > 9;
+      const resting = motion !== "swing" && at.travel === 0 && time - lastShot > 7;
+      if (!midFlight && !opening && !resting) return;
+      lastShot = time;
+      if (midFlight) lastLeg = leg;
+      if (resting && Math.sin(time * 12.9) > -0.2) {
+        // at an island: fire into the city instead, away from the text
+        const f = spots[Math.max(at.a, 0)];
+        hook.set(f.x + (heroAt.x > f.x ? 14 : -14), f.y + 9 + Math.sin(time) * 3, f.z - 8);
+        hero.fire(hook, time);
+        return;
+      }
+      // straight at the viewer: the web lands on the screen
+      const x = small ? 0.25 + Math.random() * 0.5 : 0.56 + Math.random() * 0.34;
+      const y = small ? 0.12 + Math.random() * 0.25 : 0.15 + Math.random() * 0.5;
+      ndc.set(x * 2 - 1, 1 - y * 2, 0.5).unproject(camera).sub(camera.position).normalize();
+      hook.copy(camera.position).addScaledVector(ndc, 1.2);
+      hero.fire(hook, time);
+      splat = { at: time + 0.13, x, y };
     };
 
     let warp = 0;

@@ -162,16 +162,16 @@ const LOOK = `
   float tBand(float v, float a, float b) { float w = 0.0022; return smoothstep(a - w, a + w, v) * (1.0 - smoothstep(b - w, b + w, v)); }
   vec4 tantu(vec3 p, out float visor) {
     float ax = abs(p.x);
-    vec3 plum = vec3(0.016, 0.02, 0.04), marigold = vec3(0.85, 0.56, 0.08), ivory = vec3(0.8, 0.7, 0.55), ink = vec3(0.012, 0.006, 0.02);
+    vec3 plum = vec3(0.01, 0.01, 0.014), marigold = vec3(0.56, 0.018, 0.026), ivory = vec3(0.74, 0.5, 0.12), ink = vec3(0.006, 0.005, 0.008);
     vec3 c = marigold; float rough = 0.62; visor = 0.0;
     if (p.y > 1.36 && ax > 0.22) { // arm
-      if (ax > 0.464) { c = ivory; rough = 0.85; c *= 0.62 + 0.38 * smoothstep(0.0, 0.25, abs(fract((ax + p.y * 0.35 + p.z * 0.25) * 44.0) - 0.5) * 2.0); }
+      if (ax > 0.464) { c = ivory; rough = 0.42; c *= 0.62 + 0.38 * smoothstep(0.0, 0.25, abs(fract((ax + p.y * 0.35 + p.z * 0.25) * 44.0) - 0.5) * 2.0); }
       if (ax > 0.69) { c = plum; rough = 0.5; }
       c = mix(c, ink, tBand(ax, 0.438, 0.466));
     } else if (p.y < 0.87) { // legs
       c = plum; rough = 0.7;
       c = mix(c, marigold * 0.8, tBand(abs(p.z + 0.004), 0.0, 0.006) * step(0.12, ax) * step(0.35, p.y));
-      if (p.y < 0.335) { c = ivory; rough = 0.85; c *= 0.62 + 0.38 * smoothstep(0.0, 0.25, abs(fract((p.y + p.x * 0.3) * 36.0) - 0.5) * 2.0); }
+      if (p.y < 0.335) { c = ivory; rough = 0.42; c *= 0.62 + 0.38 * smoothstep(0.0, 0.25, abs(fract((p.y + p.x * 0.3) * 36.0) - 0.5) * 2.0); }
       if (p.y < 0.1) { c = ink * 2.2; rough = 0.45; }
       if (p.y < 0.026) { c = marigold; }
       c = mix(c, ink, tBand(p.y, 0.322, 0.35));
@@ -194,7 +194,7 @@ const LOOK = `
   }`;
 
 const suit = () => {
-  const m = new THREE.MeshPhysicalMaterial({ roughness: 0.6, sheen: 0.5, sheenRoughness: 0.5, sheenColor: new THREE.Color("#ffe3a0") });
+  const m = new THREE.MeshPhysicalMaterial({ roughness: 0.6, sheen: 0.5, sheenRoughness: 0.5, sheenColor: new THREE.Color("#ff6b5e") });
   m.onBeforeCompile = (s) => {
     s.vertexShader = s.vertexShader
       .replace("#include <common>", "#include <common>\nvarying vec3 vRest;")
@@ -219,7 +219,7 @@ const suit = () => {
            normal = normalize(normal + vec3(0.12, 0.2, 0.0) * f);
          }`,
       )
-      .replace("#include <emissivemap_fragment>", "totalEmissiveRadiance += vec3(0.45, 0.78, 1.0) * visor * 3.2;");
+      .replace("#include <emissivemap_fragment>", "totalEmissiveRadiance += vec3(1.0, 0.8, 0.42) * visor * 3.2;");
   };
   return m;
 };
@@ -292,8 +292,8 @@ export const buildHero = (scene: THREE.Scene, small: boolean, shadows: boolean) 
   scene.add(root);
 
   // thread spools on the wrists
-  const glow = new THREE.MeshBasicMaterial({ color: "#6fb4ff", toneMapped: false });
-  const metal = new THREE.MeshStandardMaterial({ color: "#2a2f3c", metalness: 0.9, roughness: 0.28 });
+  const glow = new THREE.MeshBasicMaterial({ color: "#ffc23d", toneMapped: false });
+  const metal = new THREE.MeshStandardMaterial({ color: "#1c1c22", metalness: 0.9, roughness: 0.28 });
   for (const [bone, s] of [[4, 1], [8, -1]]) {
     const spool = new THREE.Group();
     for (const [x, r, t, mat] of [[0.2, 0.046, 0.009, metal], [0.222, 0.044, 0.0055, glow], [0.244, 0.043, 0.009, metal]] as const) {

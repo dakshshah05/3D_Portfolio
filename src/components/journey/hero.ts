@@ -138,7 +138,7 @@ const sculpt = (cell: number) => {
 
 /* ---------- skeleton ---------- */
 
-type Bone = { parent: number; at: number[]; to: number[]; r: number };
+export type Bone = { parent: number; at: number[]; to: number[]; r: number };
 const side = (s: number): Bone[] => [
   { parent: 1, at: [0.19 * s, 1.45, 0], to: [0.45 * s, 1.45, 0], r: 0.05 },
   { parent: 0, at: [0.45 * s, 1.45, 0], to: [0.84 * s, 1.45, 0], r: 0.04 },
@@ -155,7 +155,7 @@ const BONES: Bone[] = [
 // left: 3 upper arm, 4 forearm, 5 thigh, 6 shin; right: 7..10
 BONES[4].parent = 3; BONES[6].parent = 5;
 BONES[8].parent = 7; BONES[10].parent = 9;
-const REST = BONES.map((b) => V(b.to[0] - b.at[0], b.to[1] - b.at[1], b.to[2] - b.at[2]).normalize());
+const restOf = (spec: Bone[]) => spec.map((b) => V(b.to[0] - b.at[0], b.to[1] - b.at[1], b.to[2] - b.at[2]).normalize());
 
 const LOOK = `
   varying vec3 vRest;
@@ -241,7 +241,34 @@ const UP = V(0, 1, 0);
 
 export type Motion = "swing" | "dangle" | "sit" | "wave";
 
-export const buildHero = (scene: THREE.Scene, small: boolean, shadows: boolean) => {
+/** A ready-made body to wear instead of the sculpted one, with its own joint positions. */
+export type Figure = { parts: { geo: THREE.BufferGeometry; material: THREE.Material }[]; bones: Bone[]; mount: [number, number] };
+
+/** Bind a ready-made body to its skeleton by distance to each bone. */
+const skin = (geo: THREE.BufferGeometry, spec: Bone[]) => {
+  const pos = geo.attributes.position;
+  const count = pos.count;
+  const skinIndex = new Uint16Array(count * 4);
+  const skinWeight = new Float32Array(count * 4);
+  for (let v = 0; v < count; v++) {
+    const [x, y, z] = [pos.getX(v), pos.getY(v), pos.getZ(v)];
+    const pull = spec.map((b, i) => ({ i, w: ((cone(x, y, z, b.at, b.to, 0, 0) / b.r) + 0.2) ** -5 }))
+      .filter(({ i }) => i < 3 || (i < 7 ? x > -0.015 : x < 0.015))
+      .sort((a, b) => b.w - a.w)
+      .slice(0, 4);
+    const sum = pull.reduce((n, p) => n + p.w, 0);
+    pull.forEach((p, n) => {
+      skinIndex[v * 4 + n] = p.i;
+      skinWeight[v * 4 + n] = p.w / sum;
+    });
+  }
+  geo.setAttribute("skinIndex", new THREE.Uint16BufferAttribute(skinIndex, 4));
+  geo.setAttribute("skinWeight", new THREE.BufferAttribute(skinWeight, 4));
+  return geo;
+};
+
+/** The sculpted body of Tantu, skinned to the default skeleton. */
+const sculpted = (small: boolean) => {
   const { pos, index } = sculpt(small ? 0.0115 : 0.0085);
   const count = pos.length / 3;
   const normal = new Float32Array(count * 3);
@@ -272,29 +299,45 @@ export const buildHero = (scene: THREE.Scene, small: boolean, shadows: boolean) 
   geo.setAttribute("skinIndex", new THREE.Uint16BufferAttribute(skinIndex, 4));
   geo.setAttribute("skinWeight", new THREE.BufferAttribute(skinWeight, 4));
   geo.setIndex(index);
+  return geo;
+};
 
-  const bones = BONES.map(() => new THREE.Bone());
-  BONES.forEach((b, i) => {
-    const p = b.parent < 0 ? [0, 0, 0] : BONES[b.parent].at;
+export const buildHero = (scene: THREE.Scene, small: boolean, shadows: boolean, figure?: Figure) => {
+  const spec = figure?.bones ?? BONES;
+  const REST = restOf(spec);
+  const parts = figure?.parts ?? [{ geo: sculpted(small), material: suit() as THREE.Material }];
+
+  const bones = spec.map(() => new THREE.Bone());
+  spec.forEach((b, i) => {
+    const p = b.parent < 0 ? [0, 0, 0] : spec[b.parent].at;
     bones[i].position.set(b.at[0] - p[0], b.at[1] - p[1], b.at[2] - p[2]);
     if (b.parent >= 0) bones[b.parent].add(bones[i]);
   });
-  const mesh = new THREE.SkinnedMesh(geo, suit());
-  mesh.add(bones[0]);
-  mesh.updateMatrixWorld(true);
-  mesh.bind(new THREE.Skeleton(bones));
-  mesh.frustumCulled = false;
-  mesh.castShadow = mesh.receiveShadow = shadows;
-  mesh.position.y = -HIP; // the root turns about the hips
   const root = new THREE.Group();
-  root.add(mesh);
+  const rig = new THREE.Group();
+  rig.position.y = -HIP; // the root turns about the hips
+  rig.add(bones[0]);
+  root.add(rig);
   root.scale.setScalar(SCALE);
   scene.add(root);
+  root.updateMatrixWorld(true);
+  const skeleton = new THREE.Skeleton(bones);
+  parts.forEach(({ geo, material }) => {
+    if (figure) skin(geo, spec);
+    const mesh = new THREE.SkinnedMesh(geo, material);
+    rig.add(mesh);
+    mesh.updateMatrixWorld(true);
+    mesh.bind(skeleton);
+    mesh.frustumCulled = false;
+    mesh.castShadow = mesh.receiveShadow = shadows;
+  });
+  // where each hand ends, in its forearm's own space
+  const tips = [4, 8].map((k) => V(...(spec[k].to as [number, number, number])).sub(V(...(spec[k].at as [number, number, number]))).multiplyScalar(0.9));
 
   // thread spools on the wrists
   const glow = new THREE.MeshBasicMaterial({ color: "#ffc23d", toneMapped: false });
   const metal = new THREE.MeshStandardMaterial({ color: "#1c1c22", metalness: 0.9, roughness: 0.28 });
-  for (const [bone, s] of [[4, 1], [8, -1]]) {
+  for (const [bone, s] of figure ? [] : [[4, 1], [8, -1]]) {
     const spool = new THREE.Group();
     for (const [x, r, t, mat] of [[0.2, 0.046, 0.009, metal], [0.222, 0.044, 0.0055, glow], [0.244, 0.043, 0.009, metal]] as const) {
       const ring = new THREE.Mesh(new THREE.TorusGeometry(r, t, 10, 28), mat);
@@ -310,7 +353,7 @@ export const buildHero = (scene: THREE.Scene, small: boolean, shadows: boolean) 
   const legs = [-1, 1].flatMap((side) =>
     [0, 1].map((pair) => {
       const mount = new THREE.Group();
-      mount.position.set(side * (0.07 + pair * 0.02), 0.3 - pair * 0.13, -0.115);
+      mount.position.set(side * (0.07 + pair * 0.02), (figure?.mount[0] ?? 0.3) - pair * 0.13, figure?.mount[1] ?? -0.115);
       bones[1].add(mount);
       const lengths = [0.3, 0.42, 0.44];
       const joints: THREE.Group[] = [];
@@ -457,7 +500,7 @@ export const buildHero = (scene: THREE.Scene, small: boolean, shadows: boolean) 
       fired.strength.value = still || since < 0 ? 0 : 1.5 * (1 - smoothstep(since, 0.35, 0.75));
       fired.mesh.visible = fired.strength.value > 0.02;
       if (fired.mesh.visible) {
-        hand.set(free ? -0.34 : 0.34, -0.01, 0);
+        hand.copy(tips[free]);
         bones[free ? 8 : 4].localToWorld(hand);
         fired.set(hand, shotAt, fly, time);
       }
@@ -468,7 +511,7 @@ export const buildHero = (scene: THREE.Scene, small: boolean, shadows: boolean) 
         t.strength.value += ((live ? 1.6 : 0) - t.strength.value) * (still ? 1 : 1 - Math.exp(-dt * (live ? 30 : 5)));
         t.mesh.visible = t.strength.value > 0.02;
         if (!live) return;
-        hand.set(i ? -0.34 : 0.34, -0.01, 0);
+        hand.copy(tips[i]);
         bones[i ? 8 : 4].localToWorld(hand);
         t.set(hand, o.anchor, o.shot, time);
       });

@@ -4,6 +4,7 @@ import { NEBULA_FRAG } from "./nebula";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { gaze, islands, pageProgress, watchStations, whereAmI } from "./stations";
 import { buildHero, HERO_STAND, Motion } from "./hero";
+import { loadFigure } from "./figure";
 import { silkShared } from "./silk";
 import { buildStars, buildWorld, spots } from "./world";
 import "../styles/Journey.css";
@@ -90,7 +91,12 @@ const Journey = () => {
     stars.mesh.renderOrder = -1;
     scene.add(stars.mesh);
 
-    const hero = buildHero(scene, small, !small);
+    // the hero appears once its model has loaded; the sculpted one stands in if it can't
+    let hero: ReturnType<typeof buildHero> | null = null;
+    let gone = false;
+    loadFigure()
+      .then((figure) => { if (!gone) hero = buildHero(scene, small, !small, figure); })
+      .catch(() => { if (!gone) hero = buildHero(scene, small, !small); });
 
     // dims the scene while page text lies over it
     const cover = { value: 0 };
@@ -239,7 +245,7 @@ const Journey = () => {
       }
       // legs come out to stand on, to hang, and now and then mid-swing
       const legs = motion === "wave" || motion === "dangle" || (motion === "swing" && Math.sin(time * 0.45) > 0.55) ? 1 : 0;
-      hero.update({ time, dt, at: heroAt, anchor, motion, phase, grip: grip as 0 | 1, shot, yaw, eye: camera.position, still: reduced, legs });
+      hero?.update({ time, dt, at: heroAt, anchor, motion, phase, grip: grip as 0 | 1, shot, yaw, eye: camera.position, still: reduced, legs });
       if (!reduced) shoot(at, time, motion);
     };
 
@@ -265,7 +271,7 @@ const Journey = () => {
         // at an island: fire into the city instead, away from the text
         const f = spots[Math.max(at.a, 0)];
         hook.set(f.x + (heroAt.x > f.x ? 14 : -14), f.y + 9 + Math.sin(time) * 3, f.z - 8);
-        hero.fire(hook, time);
+        hero?.fire(hook, time);
         return;
       }
       // straight at the viewer: the web lands on the screen
@@ -273,7 +279,7 @@ const Journey = () => {
       const y = small ? 0.12 + Math.random() * 0.25 : 0.15 + Math.random() * 0.5;
       ndc.set(x * 2 - 1, 1 - y * 2, 0.5).unproject(camera).sub(camera.position).normalize();
       hook.copy(camera.position).addScaledVector(ndc, 1.2);
-      hero.fire(hook, time);
+      hero?.fire(hook, time);
       splat = { at: time + 0.13, x, y };
     };
 
@@ -378,6 +384,7 @@ const Journey = () => {
 
     return () => {
       cancelAnimationFrame(raf);
+      gone = true;
       unwatch();
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onMove);

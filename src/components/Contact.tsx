@@ -68,6 +68,17 @@ const Contact = () => {
             <h5>
               <MdCopyright /> 2026
             </h5>
+            <p className="contact-credit">
+              Spider-Man model:{" "}
+              <a href="https://sketchfab.com/3d-models/spiderman-no-way-home-4e33ff9ba0404d3abf60cc3e069b4dcd" target="_blank" rel="noreferrer">
+                "Spiderman no way home"
+              </a>{" "}
+              by GavrielBaryshnikov,{" "}
+              <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
+                CC BY 4.0
+              </a>
+              , rigged and animated for this site.
+            </p>
           </div>
         </div>
       </div>

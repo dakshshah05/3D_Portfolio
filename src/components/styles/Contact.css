@@ -124,3 +124,15 @@ a.contact-social {
     width: 100%;
   }
 }
+
+.contact-credit {
+  margin: 14px 0 0;
+  max-width: 34ch;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #a8b0c4;
+}
+.contact-credit a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

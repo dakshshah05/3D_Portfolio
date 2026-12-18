@@ -29,12 +29,12 @@ void main() {
                 fbm(p * 2.0 + 3.0 * q + vec2(8.3, 2.8) - t * 1.2));
   float n = fbm(p * 1.8 + (3.0 + uVel * 3.0) * r);
 
-  // the sky drifts from marigold dusk through plum to a rose dawn
-  vec3 dusk = vec3(0.78, 0.36, 0.08);
-  vec3 plum = vec3(0.42, 0.16, 0.66);
-  vec3 dawn = vec3(0.80, 0.24, 0.36);
+  // the sky drifts from red through blue to gold
+  vec3 dusk = vec3(0.72, 0.06, 0.09);
+  vec3 plum = vec3(0.08, 0.22, 0.72);
+  vec3 dawn = vec3(0.78, 0.55, 0.12);
   vec3 tint = mix(mix(dusk, plum, smoothstep(0.0, 0.4, uScroll)), dawn, smoothstep(0.6, 1.0, uScroll));
-  vec3 col = mix(vec3(0.045, 0.02, 0.08), tint, smoothstep(0.35, 0.95, n) * 0.5);
+  vec3 col = mix(vec3(0.015, 0.02, 0.045), tint, smoothstep(0.35, 0.95, n) * 0.5);
   col += tint * pow(length(r), 3.0) * 0.08;
 
   // cursor light

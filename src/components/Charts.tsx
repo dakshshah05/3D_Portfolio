@@ -25,7 +25,7 @@ Chart.register(
   Legend
 );
 Chart.defaults.font.family = "Geist, sans-serif";
-Chart.defaults.color = "#b3a3c4";
+Chart.defaults.color = "#a8b0c4";
 
 /** Animate a chart in only when it scrolls into view. */
 const useInView = (ref: React.RefObject<HTMLElement>, cb: () => () => void) => {
@@ -61,9 +61,9 @@ export const SkillRadar = () => {
           {
             label: "Comfort level",
             data: skills.map((s) => s.level),
-            borderColor: "#ffb938",
-            backgroundColor: "rgba(255, 185, 56, 0.18)",
-            pointBackgroundColor: "#b98cff",
+            borderColor: "#e62429",
+            backgroundColor: "rgba(230, 36, 41, 0.18)",
+            pointBackgroundColor: "#2f6bff",
             pointBorderColor: "#fff",
             pointRadius: 4,
             pointHoverRadius: 7,
@@ -90,7 +90,7 @@ export const SkillRadar = () => {
             ticks: { display: false, stepSize: 25 },
             grid: { color: "rgba(255,255,255,0.08)" },
             angleLines: { color: "rgba(255,255,255,0.08)" },
-            pointLabels: { color: "#efe6f2", font: { size: 12, weight: 500 } },
+            pointLabels: { color: "#e8ebf2", font: { size: 12, weight: 500 } },
           },
         },
       },
@@ -102,11 +102,11 @@ export const SkillRadar = () => {
 
 const LANG_COLORS: Record<string, string> = {
   JavaScript: "#fbbf24",
-  TypeScript: "#8f9bff",
-  Python: "#ffb938",
-  HTML: "#f472b6",
-  CSS: "#b98cff",
-  Other: "#7c6a90",
+  TypeScript: "#5b8cff",
+  Python: "#e62429",
+  HTML: "#ff4d5e",
+  CSS: "#2f6bff",
+  Other: "#6b7590",
 };
 
 export const LanguageDonut = ({ data }: { data: Record<string, number> }) => {
@@ -123,7 +123,7 @@ export const LanguageDonut = ({ data }: { data: Record<string, number> }) => {
           {
             data: labels.map((l) => data[l]),
             backgroundColor: labels.map((l) => LANG_COLORS[l] || LANG_COLORS.Other),
-            borderColor: "rgba(18, 10, 28,1)",
+            borderColor: "rgba(8, 9, 15,1)",
             borderWidth: 3,
             hoverOffset: 10,
           },
@@ -137,7 +137,7 @@ export const LanguageDonut = ({ data }: { data: Record<string, number> }) => {
         plugins: {
           legend: {
             position: "right",
-            labels: { color: "#efe6f2", boxWidth: 10, boxHeight: 10, usePointStyle: true },
+            labels: { color: "#e8ebf2", boxWidth: 10, boxHeight: 10, usePointStyle: true },
           },
           tooltip: {
             callbacks: { label: (ctx) => ` ${ctx.label}: ${ctx.parsed} repos` },

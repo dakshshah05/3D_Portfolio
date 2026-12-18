@@ -21,7 +21,7 @@
   color: var(--accentColor);
 }
 .dome-hint {
-  color: #b3a3c4;
+  color: #a8b0c4;
   margin: 12px 0 0;
 }
 .dome-stage {
@@ -71,7 +71,7 @@
   transition: transform 0.5s;
 }
 .dome-tile:hover {
-  box-shadow: 0 0 0 2px var(--accentColor), 0 0 40px rgba(255, 185, 56, 0.5);
+  box-shadow: 0 0 0 2px var(--accentColor), 0 0 40px rgba(230, 36, 41, 0.5);
 }
 .dome-tile:hover img {
   transform: scale(1.08);
@@ -85,7 +85,7 @@
   z-index: 9999;
   display: grid;
   place-items: center;
-  background: rgba(11, 5, 19, 0.78);
+  background: rgba(5, 5, 9, 0.78);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   animation: domeFade 0.35s ease;
@@ -116,7 +116,7 @@
   line-height: 1.05;
 }
 .dome-tools {
-  color: #b3a3c4;
+  color: #a8b0c4;
 }
 .dome-visit {
   display: inline-flex;
@@ -126,11 +126,11 @@
   padding: 14px 22px;
   border-radius: 999px;
   background: var(--accentColor);
-  color: #1a0d02;
+  color: #1a0608;
   font-weight: 600;
 }
 .dome-visit:hover {
-  color: #1a0d02;
+  color: #1a0608;
   filter: brightness(1.1);
 }
 .dome-close {

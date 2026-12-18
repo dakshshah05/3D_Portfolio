@@ -17,7 +17,7 @@
   line-height: 70px;
   font-weight: 400;
   text-align: center;
-  background: linear-gradient(0deg, #e07a12, #ffffff);
+  background: linear-gradient(0deg, #b8121c, #ffffff);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -90,7 +90,7 @@
   width: 3px;
   height: 100%;
   background-image: linear-gradient(to top,
-      #e07a12 20%,
+      #b8121c 20%,
       var(--accentColor) 50%,
       transparent 95%);
   max-height: 0%;
@@ -101,12 +101,12 @@
   bottom: 0;
   left: 50%;
   transform: translate(-50%, 50%);
-  background-color: #e07a12;
+  background-color: #b8121c;
   width: 10px;
   height: 10px;
   border-radius: 50px;
-  box-shadow: 0px 0px 5px 2px #ffd27a, 0px 0px 15px 8px #ffb938,
-    0px 0px 110px 20px #ffe2a8;
+  box-shadow: 0px 0px 5px 2px #ffd76a, 0px 0px 15px 8px #e62429,
+    0px 0px 110px 20px #ffe9a8;
   animation: timeline 0.8s linear infinite forwards;
 }
 
@@ -117,7 +117,7 @@
   50%,
   70%,
   90% {
-    box-shadow: 0px 0px 5px 2px #ffd27a;
+    box-shadow: 0px 0px 5px 2px #ffd76a;
   }
 
   10%,
@@ -126,19 +126,19 @@
   100%,
   64%,
   80% {
-    box-shadow: 0px 0px 5px 2px #ffd27a, 0px 0px 15px 5px #ffb938,
-      0px 0px 110px 20px #ffe2a8;
+    box-shadow: 0px 0px 5px 2px #ffd76a, 0px 0px 15px 5px #e62429,
+      0px 0px 110px 20px #ffe9a8;
   }
 }
 
 @keyframes timeline2 {
   0% {
-    box-shadow: 0px 0px 5px 2px #ffd27a;
+    box-shadow: 0px 0px 5px 2px #ffd76a;
   }
 
   100% {
-    box-shadow: 0px 0px 5px 2px #ffd27a, 0px 0px 15px 5px #ffb938,
-      0px 0px 110px 20px #ffe2a8;
+    box-shadow: 0px 0px 5px 2px #ffd76a, 0px 0px 15px 5px #e62429,
+      0px 0px 110px 20px #ffe9a8;
   }
 }
 

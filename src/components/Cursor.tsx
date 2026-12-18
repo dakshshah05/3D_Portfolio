@@ -84,12 +84,12 @@ const Cursor = () => {
           ctx.quadraticCurveTo(trailPoints[i].x, trailPoints[i].y, xc, yc);
         }
 
-        ctx.strokeStyle = "rgba(255, 185, 56, 0.35)"; // Accent glow color
+        ctx.strokeStyle = "rgba(230, 36, 41, 0.35)"; // Accent glow color
         ctx.lineWidth = 6;
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
         ctx.shadowBlur = 12;
-        ctx.shadowColor = "#ffb938";
+        ctx.shadowColor = "#e62429";
         ctx.stroke();
 
         // Inner core

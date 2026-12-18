@@ -76,7 +76,7 @@ const Journey = () => {
     renderer.shadowMap.enabled = !small;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog("#241040", 45, 170);
+    scene.fog = new THREE.Fog("#0c1430", 45, 170);
     const pmrem = new THREE.PMREMGenerator(renderer);
     const room = new RoomEnvironment();
     const studio = pmrem.fromScene(room, 0.04);
@@ -101,7 +101,7 @@ const Journey = () => {
          vec2 uv = gl_FragCoord.xy / uScreen;
          // headings sit on the left, or along the bottom on phones
          float side = 1.0 - smoothstep(0.12, 0.5, ${small ? "uv.y" : "uv.x"});
-         gl_FragColor = vec4(0.05, 0.022, 0.085, max(uCover, side * uShade));
+         gl_FragColor = vec4(0.015, 0.02, 0.04, max(uCover, side * uShade));
        }`,
       { uCover: cover, uShade: shade, uScreen: { value: screen } },
     );

@@ -25,7 +25,7 @@
   color: var(--accentColor);
 }
 .ach-note {
-  color: #b3a3c4;
+  color: #a8b0c4;
   margin: 0 0 24px;
 }
 .ach-progress {
@@ -37,7 +37,7 @@
 }
 .ach-progress-bar {
   height: 100%;
-  background: linear-gradient(90deg, #ffb938, #b98cff);
+  background: linear-gradient(90deg, #e62429, #2f6bff);
   transform: scaleX(0);
   transform-origin: left;
 }
@@ -54,7 +54,7 @@
   flex-direction: column;
   background:
     radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--tone) 35%, transparent), transparent 60%),
-    linear-gradient(160deg, #231436, #170c24);
+    linear-gradient(160deg, #141a2e, #0c0e18);
   border: 1px solid color-mix(in srgb, var(--tone) 45%, transparent);
   box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.45);
   transform-origin: 50% 0%;
@@ -93,14 +93,14 @@
   margin: 0 0 16px;
 }
 .ach-blurb {
-  color: #ddd0e6;
+  color: #d3d8e4;
   font-size: 18px;
   margin: 0;
 }
 .ach-index {
   margin-top: auto;
   font-family: "JetBrains Mono", monospace;
-  color: #7c6a90;
+  color: #6b7590;
 }
 @media (max-width: 900px) {
   .ach-pin {

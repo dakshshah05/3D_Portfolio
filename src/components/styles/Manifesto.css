@@ -28,7 +28,7 @@
   width: 46vmin;
   height: 46vmin;
   border-radius: 50%;
-  background: radial-gradient(circle closest-side, rgba(255, 185, 56, 0.3), rgba(185, 140, 255, 0.14) 50%, transparent);
+  background: radial-gradient(circle closest-side, rgba(230, 36, 41, 0.3), rgba(47, 107, 255, 0.14) 50%, transparent);
   opacity: 0.35;
   pointer-events: none;
 }
@@ -59,7 +59,7 @@
   font-size: clamp(30px, 5.2vw, 84px);
   line-height: 1.04;
   letter-spacing: -0.035em;
-  color: #f8f1e7;
+  color: #f4f5f8;
 }
 
 .mf-word {
@@ -72,14 +72,14 @@
   font-style: italic;
   font-weight: 400;
   letter-spacing: -0.01em;
-  background: linear-gradient(100deg, #ffb938, #b98cff 55%, #f472b6);
+  background: linear-gradient(100deg, #e62429, #2f6bff 55%, #ff4d5e);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   padding-right: 0.06em;
 }
 .mf-punct {
-  color: #f8f1e7;
+  color: #f4f5f8;
   font-family: "Geist", sans-serif;
   font-style: normal;
 }
@@ -93,7 +93,7 @@
   font-size: 12px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(248, 241, 231, 0.55);
+  color: rgba(244, 245, 248, 0.55);
 }
 .mf-line {
   flex: 0 0 120px;
@@ -122,14 +122,14 @@
   font-size: clamp(52px, 7.4vw, 150px);
   line-height: 0.92;
   letter-spacing: -0.06em;
-  color: #f8f1e7;
+  color: #f4f5f8;
 }
 .outro-big em {
   display: block;
   font-family: "Instrument Serif", serif;
   font-weight: 400;
   letter-spacing: -0.02em;
-  background: linear-gradient(100deg, #ffb938, #b98cff 50%, #f472b6);
+  background: linear-gradient(100deg, #e62429, #2f6bff 50%, #ff4d5e);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

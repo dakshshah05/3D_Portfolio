@@ -117,7 +117,7 @@ a.contact-social {
   /* the island is seen just above; here it only glows through */
   .contact-section {
     padding: 110px 24px 60px;
-    background: linear-gradient(to bottom, transparent, rgba(11, 5, 19, 0.84) 14vh);
+    background: linear-gradient(to bottom, transparent, rgba(5, 5, 9, 0.84) 14vh);
   }
 
   .contact-container {

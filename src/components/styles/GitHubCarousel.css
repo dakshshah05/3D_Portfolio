@@ -39,7 +39,7 @@
 }
 .gh-all:hover {
   background: var(--accentColor);
-  color: #1a0d02;
+  color: #1a0608;
 }
 .gh-row {
   display: flex;
@@ -83,12 +83,12 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(200px circle at var(--gx, 50%) var(--gy, 50%), rgba(185, 140, 255, 0.22), transparent 60%);
+  background: radial-gradient(200px circle at var(--gx, 50%) var(--gy, 50%), rgba(47, 107, 255, 0.22), transparent 60%);
   opacity: 0;
   transition: opacity 0.3s;
 }
 .gh-card:hover {
-  border-color: rgba(255, 185, 56, 0.45);
+  border-color: rgba(230, 36, 41, 0.45);
   color: inherit;
 }
 .gh-card:hover::after {
@@ -113,8 +113,8 @@
   color: #4ade80;
 }
 .gh-src {
-  background: rgba(179, 163, 196, 0.15);
-  color: #ddd0e6;
+  background: rgba(168, 176, 196, 0.15);
+  color: #d3d8e4;
 }
 .gh-card h4 {
   margin: 14px 0 0;
@@ -127,7 +127,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: #b3a3c4;
+  color: #a8b0c4;
   font-size: 13px;
 }
 .gh-lang {

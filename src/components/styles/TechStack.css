@@ -18,17 +18,17 @@
   font-family: "JetBrains Mono", monospace;
   font-size: 12px;
   letter-spacing: 0.04em;
-  color: rgba(248, 241, 231, 0.82);
-  background: rgba(18, 10, 28, 0.55);
-  border: 1px solid rgba(248, 241, 231, 0.12);
+  color: rgba(244, 245, 248, 0.82);
+  background: rgba(8, 9, 15, 0.55);
+  border: 1px solid rgba(244, 245, 248, 0.12);
   transition: color 0.25s, border-color 0.25s, transform 0.25s, box-shadow 0.25s;
 }
 .tech-chips li:hover {
-  color: #120a1c;
+  color: #08090f;
   background: var(--accentColor);
   border-color: var(--accentColor);
   transform: translateY(-3px);
-  box-shadow: 0 8px 24px rgba(255, 185, 56, 0.35);
+  box-shadow: 0 8px 24px rgba(230, 36, 41, 0.35);
 }
 @media (max-width: 900px) {
   .tech-chips {

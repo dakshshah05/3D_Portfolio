@@ -7,8 +7,8 @@ import { Grow, Kit, seeded } from "./kit";
  */
 
 const C = {
-  white: "#eef1f8", pale: "#d9cbe0", slate: "#75608c", ink: "#2c1840", night: "#190c28",
-  teal: "#ff9f1c", violet: "#8b6cf0", rose: "#ec5f9f", amber: "#f5b94f", sky: "#4ea8f5",
+  white: "#eef1f8", pale: "#cfd6e6", slate: "#5f6d90", ink: "#152044", night: "#0b1024",
+  teal: "#f5c542", violet: "#3f6fe0", rose: "#e0303b", amber: "#f5b94f", sky: "#4ea8f5",
   red: "#ee5350", green: "#4cb86a", leaf: "#2f9160", wood: "#a86f46", cream: "#fbe9cf", cocoa: "#7a4631",
 };
 

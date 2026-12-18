@@ -17,12 +17,12 @@ import "./styles/TechStack.css";
 // printed twice around its equator, so the whole stack is visible, not just a
 // handful of logos.
 const PALETTE = [
-  "#ffb938",
-  "#b98cff",
-  "#f472b6",
-  "#8f9bff",
+  "#e62429",
+  "#2f6bff",
+  "#ff4d5e",
+  "#5b8cff",
   "#fbbf24",
-  "#ffb938",
+  "#e62429",
 ];
 
 const skillTexture = (label: string, i: number) => {
@@ -36,7 +36,7 @@ const skillTexture = (label: string, i: number) => {
   const g = ctx.createLinearGradient(0, 0, 0, h);
   g.addColorStop(0, "#f4f6fb");
   g.addColorStop(0.5, "#ffffff");
-  g.addColorStop(1, "#f4ecf2");
+  g.addColorStop(1, "#eef0f5");
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, w, h);
   // accent band around the equator
@@ -48,7 +48,7 @@ const skillTexture = (label: string, i: number) => {
   ctx.font = `700 ${size}px Geist, Inter, Arial, sans-serif`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.fillStyle = "#120a1c";
+  ctx.fillStyle = "#08090f";
   ctx.fillText(label, w * 0.25, h * 0.5);
   ctx.fillText(label, w * 0.75, h * 0.5);
   const t = new THREE.CanvasTexture(c);

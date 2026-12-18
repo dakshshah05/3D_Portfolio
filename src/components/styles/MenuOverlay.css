@@ -11,7 +11,7 @@
   place-content: center;
   gap: 6px;
   cursor: pointer;
-  background: rgba(18, 10, 28, 0.5);
+  background: rgba(8, 9, 15, 0.5);
   border: 1px solid rgba(255, 255, 255, 0.18);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -29,7 +29,7 @@
   transition: transform 0.4s cubic-bezier(0.7, 0, 0.3, 1);
 }
 .menu-btn:hover span {
-  background: #1a0d02;
+  background: #1a0608;
 }
 .menu-btn.is-open span:first-child {
   transform: translateY(4px) rotate(45deg);
@@ -47,9 +47,9 @@
   z-index: 10000;
   visibility: hidden;
   background:
-    radial-gradient(60% 60% at 80% 10%, rgba(255, 185, 56, 0.14), transparent),
-    radial-gradient(50% 50% at 10% 90%, rgba(185, 140, 255, 0.16), transparent),
-    #0d0616;
+    radial-gradient(60% 60% at 80% 10%, rgba(230, 36, 41, 0.14), transparent),
+    radial-gradient(50% 50% at 10% 90%, rgba(47, 107, 255, 0.16), transparent),
+    #07080d;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -121,7 +121,7 @@
   flex-wrap: wrap;
   gap: 28px;
   margin-top: 6vh;
-  color: #b3a3c4;
+  color: #a8b0c4;
 }
 .menu-foot a:hover {
   color: var(--accentColor);

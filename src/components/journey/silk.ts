@@ -37,7 +37,7 @@ const FRAG = `
     float b = dot(t, normalize(vec3(-0.8, 0.2, -0.5)));
     float shine = pow(sqrt(max(1.0 - a * a, 0.0)), 26.0);
     float rim = pow(sqrt(max(1.0 - b * b, 0.0)), 18.0);
-    vec3 col = vec3(0.86, 0.8, 0.88) * 0.5 + vec3(1.0, 0.95, 0.86) * shine * 0.9 + vec3(1.0, 0.68, 0.24) * rim * 0.45;
+    vec3 col = vec3(0.85, 0.87, 0.92) * 0.5 + vec3(1.0, 0.95, 0.86) * shine * 0.9 + vec3(1.0, 0.68, 0.24) * rim * 0.45;
     col += vec3(1.0, 0.75, 0.35) * smoothstep(0.06, 0.0, uGrow - vOrder) * step(uGrow, 0.995); // the end being spun
     float far = 1.0 - smoothstep(${FOG.near.toFixed(1)}, ${FOG.far.toFixed(1)}, vDepth);
     float close = smoothstep(0.6, 3.0, vDepth);
@@ -66,7 +66,7 @@ const DEW_FRAG = `
     // a water bead: bright spot at the top, light gathered at the bottom
     float spot = smoothstep(0.35, 0.0, length(q - vec2(-0.25, -0.35)));
     float pool = smoothstep(0.9, 0.2, length(q - vec2(0.15, 0.55))) * 0.45;
-    vec3 col = vec3(0.45, 0.36, 0.55) + vec3(1.0, 0.96, 0.9) * spot + vec3(1.0, 0.7, 0.3) * pool;
+    vec3 col = vec3(0.35, 0.4, 0.55) + vec3(1.0, 0.96, 0.9) * spot + vec3(1.0, 0.7, 0.3) * pool;
     gl_FragColor = vec4(col, vA * (0.45 + spot * 0.55) * (1.0 - smoothstep(0.75, 1.0, r)));
   }`;
 

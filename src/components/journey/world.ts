@@ -24,14 +24,14 @@ const buildIsland = (index: number): Island => {
   const group = new THREE.Group();
 
   const base = new Kit();
-  base.tube(0, -0.5, 0, 5.1, 0.5, "#44295f", { n: 6 }).tube(0, -0.02, 0, 4.85, 0.02, "#5a3b78", { n: 6 });
+  base.tube(0, -0.5, 0, 5.1, 0.5, "#1c2a52", { n: 6 }).tube(0, -0.02, 0, 4.85, 0.02, "#2a3c70", { n: 6 });
   base.tube(0, -0.58, 0, 5.16, 0.07, accent, { n: 6, glow: true });
-  base.add(new THREE.CylinderGeometry(4.7, 2.6, 1.8, 7), 0, -1.55, 0, "#321d49");
-  base.add(new THREE.CylinderGeometry(2.8, 0.3, 3, 6), 0.3, -3.8, 0.2, "#26143a");
+  base.add(new THREE.CylinderGeometry(4.7, 2.6, 1.8, 7), 0, -1.55, 0, "#162042");
+  base.add(new THREE.CylinderGeometry(2.8, 0.3, 3, 6), 0.3, -3.8, 0.2, "#101833");
   for (let i = 0; i < 7; i++) {
     const a = rnd() * 6.28;
     const r = 1.5 + rnd() * 2.4;
-    base.add(new THREE.CylinderGeometry(0.75, 0.05, 1.4 + rnd() * 1.8, 5), Math.cos(a) * r, -2.8 - rnd(), Math.sin(a) * r, "#3a2352");
+    base.add(new THREE.CylinderGeometry(0.75, 0.05, 1.4 + rnd() * 1.8, 5), Math.cos(a) * r, -2.8 - rnd(), Math.sin(a) * r, "#1a2448");
   }
   for (let i = 0; i < 5; i++) {
     const a = rnd() * 6.28;
@@ -78,7 +78,7 @@ const buildIsland = (index: number): Island => {
 const buildCity = (count: number) => {
   const rnd = seeded(23);
   const geo = new THREE.BoxGeometry(1, 1, 1).translate(0, -0.5, 0);
-  const material = new THREE.MeshLambertMaterial({ color: "#2b1740" });
+  const material = new THREE.MeshLambertMaterial({ color: "#10162a" });
   material.onBeforeCompile = (s) => {
     s.vertexShader = s.vertexShader
       .replace("#include <common>", "#include <common>\nvarying vec3 vAt; varying vec3 vFace; varying float vSeed; varying float vTop;")
@@ -105,9 +105,9 @@ const buildCity = (count: number) => {
            pane = mix(0.34, pane, sharp) * step(0.6, w.y);
            float lit = step(0.66 + vSeed * 0.2, cityHash(cell));
            float level = mix(0.25, lit * (0.35 + 0.65 * cityHash(cell + 7.0)), sharp);
-           vec3 glow = mix(vec3(1.0, 0.56, 0.17), vec3(0.86, 0.62, 1.0), step(0.84, cityHash(cell + 3.0)));
+           vec3 glow = mix(vec3(1.0, 0.78, 0.35), vec3(0.45, 0.65, 1.0), step(0.84, cityHash(cell + 3.0)));
            totalEmissiveRadiance += glow * pane * level * 0.75;
-           totalEmissiveRadiance += vec3(1.0, 0.6, 0.2) * smoothstep(0.22, 0.0, vTop - vAt.y) * step(0.6, vSeed) * 0.8;
+           totalEmissiveRadiance += vec3(1.0, 0.12, 0.1) * smoothstep(0.22, 0.0, vTop - vAt.y) * step(0.6, vSeed) * 0.8;
          }`,
       );
   };
@@ -131,7 +131,7 @@ const buildCity = (count: number) => {
 };
 
 export const buildWorld = (scene: THREE.Scene, shadows: boolean) => {
-  const sky = new THREE.HemisphereLight("#ffe9d2", "#4a1f5c", 1.1);
+  const sky = new THREE.HemisphereLight("#e9eeff", "#1a2a6a", 1.1);
   const sun = new THREE.DirectionalLight("#fff3e2", 2.6);
   sun.castShadow = shadows;
   sun.shadow.mapSize.set(1024, 1024);
@@ -145,7 +145,7 @@ export const buildWorld = (scene: THREE.Scene, shadows: boolean) => {
   const rnd = seeded(5);
   const rocks = new THREE.InstancedMesh(
     new THREE.DodecahedronGeometry(1),
-    new THREE.MeshStandardMaterial({ color: "#4b3167", roughness: 0.9, flatShading: true }),
+    new THREE.MeshStandardMaterial({ color: "#26345e", roughness: 0.9, flatShading: true }),
     70,
   );
   const m = new THREE.Matrix4();
@@ -233,7 +233,7 @@ export const buildStars = (count: number) => {
   const pos: number[] = [];
   const end: number[] = [];
   const tint: number[] = [];
-  const palette = [[1, 0.96, 0.9], [1, 0.78, 0.42], [0.84, 0.7, 1]];
+  const palette = [[1, 0.96, 0.9], [1, 0.82, 0.45], [1, 0.35, 0.35], [0.6, 0.75, 1]];
   for (let i = 0; i < count; i++) {
     const a = rnd() * Math.PI * 2;
     const r = 5 + Math.sqrt(rnd()) * 75;

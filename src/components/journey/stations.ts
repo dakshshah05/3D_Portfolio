@@ -26,6 +26,9 @@ export const PROJECT_LENGTH = 0.8;
 export const PROJECT_STAY = 0.58;
 export const PROJECTS_SCROLL = (projects.length - 1 + PROJECT_STAY) * PROJECT_LENGTH;
 
+/** Where the hero's hand is on screen, in pixels, written every frame by the scene. */
+export const heroScreen = { x: 0, y: 0, on: false };
+
 /** Drag to look around: written by the projects section, read by the camera. */
 export const gaze = { yaw: 0, held: false };
 

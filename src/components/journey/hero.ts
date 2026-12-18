@@ -409,6 +409,8 @@ export const buildHero = (scene: THREE.Scene, small: boolean, shadows: boolean, 
 
   return {
     root,
+    /** World position of a hand: 0 left, 1 right. */
+    palm: (i: 0 | 1, out: THREE.Vector3) => bones[i ? 8 : 4].localToWorld(out.copy(tips[i])),
     /** Fire a thread from the free hand at a point in the world. */
     fire: (target: THREE.Vector3, time: number) => {
       shotAt.copy(target);

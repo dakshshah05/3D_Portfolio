@@ -12,26 +12,101 @@
 }
 /* the island keeps the right half of the screen to itself */
 .contact-container {
-  width: min(29vw, 460px);
+  position: relative;
+  width: min(31vw, 480px);
+  padding: 28px 32px 24px;
+  border-radius: 20px;
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(230, 36, 41, 0.16), transparent 60%),
+    radial-gradient(90% 70% at 0% 100%, rgba(47, 107, 255, 0.14), transparent 60%),
+    rgba(7, 8, 13, 0.82);
+  border: 1px solid rgba(230, 36, 41, 0.38);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(245, 197, 66, 0.25);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  will-change: transform;
+}
+/* a faint web spun across the card's corner */
+.contact-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.16;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='white' stroke-width='0.8'%3E%3Cpath d='M200 0L0 0M200 0L20 70M200 0L60 140M200 0L130 190M200 0L200 200'/%3E%3Cpath d='M170 0Q178 22 200 30M140 0Q150 44 182 58 Q196 62 200 60M110 0Q120 60 160 86 Q186 98 200 92M78 0Q92 82 138 118 Q176 138 200 126M44 0Q62 104 116 150 Q166 182 200 162'/%3E%3C/svg%3E") top right / 62% no-repeat;
+}
+
+.contact-title span {
+  position: relative;
+  display: inline-block;
+  --thread: 0;
+}
+/* the silk each letter hangs from while it drops */
+.contact-title span::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 88%;
+  width: 1px;
+  height: 120vh;
+  background: linear-gradient(to bottom, rgba(244, 245, 248, 0), rgba(244, 245, 248, 0.75));
+  transform-origin: top;
+  transform: scaleY(var(--thread));
+}
+
+.contact-knot {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  fill: none;
+  stroke: rgba(244, 245, 248, 0.85);
+  stroke-width: 2;
+  pointer-events: none;
+  transform: scale(0);
+}
+.knot-a { top: -16px; right: -16px; }
+.knot-b { bottom: -16px; right: -16px; }
+
+/* threads drawn between the hero's hand and the card */
+.contact-threads {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 96;
+  pointer-events: none;
+  opacity: 0;
+  overflow: visible;
+}
+.contact-threads path {
+  fill: none;
+  stroke: #f4f5f8;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.55));
 }
 
 .contact-section h3 {
-  font-size: 60px;
+  font-size: 56px;
   font-weight: 400;
   letter-spacing: -0.04em;
-  margin: 0 0 28px;
+  margin: 0 0 16px;
 }
 
 .contact-flex {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 16px;
 }
 
 .contact-flex h4 {
   font-weight: 500;
   margin: 0;
-  opacity: 0.6;
+  color: #f5c542;
+}
+.contact-flex p a {
+  transition: color 0.25s;
 }
 
 .contact-box {
@@ -40,14 +115,17 @@
 }
 
 .contact-flex p {
-  margin-top: 10px;
-  margin-bottom: 20px;
+  margin: 4px 0 6px;
 }
 
 a.contact-social {
   align-self: flex-start;
   font-size: 25px;
-  border-bottom: 1px solid #ccc;
+  border-bottom: 1px solid #e62429;
+  transition: border-color 0.25s, color 0.25s;
+}
+a.contact-social:hover {
+  border-color: #f5c542;
 }
 
 .contact-box h2 {
@@ -61,7 +139,8 @@ a.contact-social {
 }
 
 .contact-box h5 {
-  font-size: 20px;
+  margin: 8px 0 0;
+  font-size: 18px;
   font-weight: 500;
   line-height: 20px;
   display: flex;
@@ -122,6 +201,7 @@ a.contact-social {
 
   .contact-container {
     width: 100%;
+    padding: 26px 22px 24px;
   }
 }
 

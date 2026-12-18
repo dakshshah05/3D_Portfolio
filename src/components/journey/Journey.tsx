@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { NEBULA_FRAG } from "./nebula";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { gaze, islands, pageProgress, watchStations, whereAmI } from "./stations";
+import { gaze, heroScreen, islands, pageProgress, watchStations, whereAmI } from "./stations";
 import { buildHero, HERO_STAND, Motion } from "./hero";
 import { loadFigure } from "./figure";
 import { silkShared } from "./silk";
@@ -247,7 +247,22 @@ const Journey = () => {
       const legs = motion === "wave" || motion === "dangle" || (motion === "swing" && Math.sin(time * 0.45) > 0.55) ? 1 : 0;
       hero?.update({ time, dt, at: heroAt, anchor, motion, phase, grip: grip as 0 | 1, shot, yaw, eye: camera.position, still: reduced, legs });
       if (!reduced) shoot(at, time, motion);
+      // tell the page where the hand is
+      if (hero) {
+        hero.palm(1, ndc).project(camera);
+        heroScreen.on = Math.abs(ndc.x) < 1 && Math.abs(ndc.y) < 1 && ndc.z < 1;
+        heroScreen.x = (ndc.x * 0.5 + 0.5) * window.innerWidth;
+        heroScreen.y = (0.5 - ndc.y * 0.5) * window.innerHeight;
+      }
     };
+
+    // the page can ask the hero to fire at a point on screen
+    const onFire = (e: Event) => {
+      const { x, y } = (e as CustomEvent<{ x: number; y: number }>).detail;
+      ndc.set((x / window.innerWidth) * 2 - 1, 1 - (y / window.innerHeight) * 2, 0.5).unproject(camera).sub(camera.position).normalize();
+      hero?.fire(new THREE.Vector3().copy(camera.position).addScaledVector(ndc, 1.2), (performance.now() - start) / 1000);
+    };
+    window.addEventListener("hero-fire", onFire);
 
     /* ---------- web shots ---------- */
     let lastShot = -99;
@@ -388,6 +403,7 @@ const Journey = () => {
       unwatch();
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("hero-fire", onFire);
       scene.traverse((o) => {
         const mesh = o as THREE.Mesh;
         mesh.geometry?.dispose();

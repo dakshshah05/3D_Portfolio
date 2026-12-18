@@ -3,7 +3,7 @@ import { liveThread } from "./silk";
 
 /**
  * Tantu (Sanskrit: thread), the portfolio's own guide: a hooded courier in a
- * marigold jacket with a lit visor, a long silk scarf and a thread spool on each
+ * marigold jacket with a lit visor, and a thread spool on each
  * wrist. The body is sculpted as a distance field, turned into one smooth mesh,
  * then bound to a small skeleton.
  */
@@ -306,31 +306,6 @@ export const buildHero = (scene: THREE.Scene, small: boolean, shadows: boolean) 
     bones[bone].add(spool);
   }
 
-  // scarf: two tails of cloth, simulated as chains in world space
-  const LINKS = 13;
-  const tails = [0, 1].map((n) => {
-    const p = Array.from({ length: LINKS }, () => V(0, 0, 0));
-    const g = new THREE.BufferGeometry();
-    g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(LINKS * 2 * 3), 3));
-    g.setAttribute("normal", new THREE.BufferAttribute(new Float32Array(LINKS * 2 * 3), 3));
-    const idx: number[] = [];
-    for (let i = 1; i < LINKS; i++) idx.push(i * 2 - 2, i * 2 - 1, i * 2, i * 2 - 1, i * 2 + 1, i * 2);
-    g.setIndex(idx);
-    const cloth = new THREE.Mesh(
-      g,
-      new THREE.MeshPhysicalMaterial({ color: "#b3141e", roughness: 0.62, sheen: 1, sheenColor: new THREE.Color("#ff8a80"), side: THREE.DoubleSide }),
-    );
-    cloth.frustumCulled = false;
-    cloth.castShadow = shadows;
-    scene.add(cloth);
-    return { p, old: p.map((q) => q.clone()), cloth, link: (n ? 0.07 : 0.09) * SCALE, n };
-  });
-  const wrap = new THREE.Mesh(new THREE.TorusGeometry(0.083, 0.034, 12, 32).scale(1.12, 1, 0.8), tails[0].cloth.material);
-  wrap.rotation.x = Math.PI / 2 + 0.16;
-  wrap.position.set(0, 0.405, 0.008);
-  wrap.castShadow = shadows;
-  bones[1].add(wrap);
-
   const threads = [liveThread(0.05), liveThread(0.05)];
   threads.forEach((t) => scene.add(t.mesh));
 
@@ -342,8 +317,7 @@ export const buildHero = (scene: THREE.Scene, small: boolean, shadows: boolean) 
   const lookQ = new THREE.Quaternion();
   const tilt = new THREE.Quaternion();
   const spin = new THREE.Quaternion();
-  const [a, b, c, wind, hand] = [V(0, 0, 0), V(0, 0, 0), V(0, 0, 0), V(0, 0, 0), V(0, 0, 0)];
-  const lastAt = V(0, 0, 0);
+  const [a, b, hand] = [V(0, 0, 0), V(0, 0, 0), V(0, 0, 0)];
   let heading = 0;
   let first = true;
 
@@ -421,45 +395,6 @@ export const buildHero = (scene: THREE.Scene, small: boolean, shadows: boolean) 
         t.set(hand, o.anchor, o.shot, time);
       });
 
-      // scarf
-      const jump = lastAt.distanceTo(root.position) > 12;
-      lastAt.copy(root.position);
-      for (const { p, old, cloth, link, n } of tails) {
-        const pin = bones[1].localToWorld(a.set(n ? -0.05 : 0.04, 0.39, -0.085));
-        if (first || jump) p.forEach((q, i) => old[i].copy(q.copy(pin).add(b.set(0, -0.7, -0.5).multiplyScalar(i * link))));
-        const steps = still ? 24 : 3;
-        const h = still ? 0.016 : Math.min(dt, 0.05) / steps;
-        for (let s = 0; s < steps; s++) {
-          for (let i = 1; i < LINKS; i++) {
-            const gust = Math.sin(time * 2.3 + i * 0.7 + n) * 2.6;
-            wind.set(3.4 + gust, -6.5 + Math.sin(time * 3.1 + i * 0.9 + n * 2) * 2.2, -2.2 + gust * 0.6);
-            b.copy(p[i]);
-            p[i].add(c.subVectors(p[i], old[i]).multiplyScalar(0.965)).addScaledVector(wind, h * h * 5);
-            old[i].copy(b);
-          }
-          p[0].copy(pin);
-          for (let k = 0; k < 4; k++) for (let i = 1; i < LINKS; i++) {
-            c.subVectors(p[i], p[i - 1]);
-            const len = c.length() || 1;
-            c.multiplyScalar((len - link) / len);
-            if (i > 1) { p[i - 1].addScaledVector(c, 0.5); p[i].addScaledVector(c, -0.5); }
-            else p[i].sub(c);
-          }
-          // cloth does not stretch: pull every link back to its length
-          for (let i = 1; i < LINKS; i++) p[i].sub(p[i - 1]).setLength(link).add(p[i - 1]);
-        }
-        const posA = cloth.geometry.attributes.position as THREE.BufferAttribute;
-        for (let i = 0; i < LINKS; i++) {
-          c.subVectors(p[Math.min(i + 1, LINKS - 1)], p[Math.max(i - 1, 0)]).normalize();
-          const roll = i * 0.22 + Math.sin(time * 1.9 + i * 0.5) * 0.35 + n;
-          b.set(Math.cos(roll), 0.25, Math.sin(roll)).addScaledVector(c, -b.dot(c)).normalize();
-          const w = (0.055 + 0.055 * smoothstep(i, 0, 5)) * SCALE;
-          posA.setXYZ(i * 2, p[i].x + b.x * w, p[i].y + b.y * w, p[i].z + b.z * w);
-          posA.setXYZ(i * 2 + 1, p[i].x - b.x * w, p[i].y - b.y * w, p[i].z - b.z * w);
-        }
-        posA.needsUpdate = true;
-        cloth.geometry.computeVertexNormals();
-      }
       first = false;
     },
   };
